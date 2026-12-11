@@ -6,6 +6,15 @@ body {
     width: 100%;
     font-variant: normal;
     background-color: rgb(179, 179, 179);
+}
+
+#content {
+    position: relative;
+    min-height: 100vh;
+}
+
+#content-wrap{
+      padding-bottom: 2.5rem;  
 
 }
 
@@ -66,12 +75,32 @@ button {
         --fg: white;
         --border-color: var(--bg);
     }
-
-    @media (prefers-color-scheme: dark){
-    --bg: black;
-    --fg: lightgreen;
-    }
 }
 
 
+#logo {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+}
 
+footer {
+    background-color: darkgreen;
+    color: white;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    margin-top: 20px;
+    position: absolute;
+    bottom: 0;
+    height: 2.5rem;            /* altura do rodapé */
+
+}
+
+footer img {
+    width: auto;
+    height: 50px;
+    margin-right: 10px;
+    border-right: 2px solid white;
+    display: inline-block;
+}
