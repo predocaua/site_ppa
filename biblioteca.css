@@ -1,29 +1,31 @@
 *{box-sizing: border-box;}
+    
 
 body {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: 14px;
     width: 100%;
     font-variant: normal;
-    background-color: rgb(179, 179, 179);
+    --bg: #1c7d2d;
+    background-color: rgb(234, 234, 234);
 
 }
 
 h1 {
-    color: darkgreen;
+    color: var(--bg);
     font-size: 35px;
     font-weight: 900;
     text-transform: capitalize;
 }
 
 h2 {
-    color: darkgreen;
+    color: var(--bg);
     font-size: 25px;
     font-weight: 700;
 }
 
 h3 {
-    color: darkgreen;
+    color: var(--bg);
     font-size: 20px;
     font-weight: 600;
 }
@@ -35,6 +37,13 @@ div {
     margin: 0, auto;
     box-shadow: 10px;
 }
+
+div > h1 {
+    text-align: left;
+}
+
+
+
 
 button {
     --bg: white;
@@ -66,12 +75,51 @@ button {
         --fg: white;
         --border-color: var(--bg);
     }
-
-    @media (prefers-color-scheme: dark){
-    --bg: black;
-    --fg: lightgreen;
-    }
 }
 
 
+#logo {
+    width: 100px;
+    height: 100px;
+    margin: 10px;
+}
 
+footer {
+    background-color: var(--bg);
+    color: white;
+    width: 100%;
+    padding: 10px;
+    text-align: left;
+    margin-top: 20px;
+    display: flex;
+    bottom: 0;
+}
+
+footer img {
+    width: auto;
+    height: 60px;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+
+footer p {
+    position:absolute;
+    margin-left: 10px;
+    border-left: 2px solid rgb(13, 250, 64);
+    right: 50px;
+    padding: 10px;
+}
+
+.menu {
+    width: 200px;
+    height: 100%;
+    background-color: rgb(255, 255, 255);
+    color: var(--bg);
+    padding: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    overflow-y: auto;
+}
