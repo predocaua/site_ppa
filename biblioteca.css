@@ -2,12 +2,20 @@
     
 
 body {
+    margin: 0px;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: 14px;
     width: 100%;
     font-variant: normal;
     --bg: #1c7d2d;
     background-color: rgb(234, 234, 234);
+    display: flex;
+flex-direction: column;
+min-height: 100vh;
+}
+main {
+    flex-grow: 1;
+
 
 }
 
@@ -56,6 +64,7 @@ button {
     color: var(--fg);
     border: 1px solid var(--border-color);
     background-color: var(--bg);
+    cursor: pointer;
 
     &:hover {
         --hover: color-mix(in srgb, var(--bg), black 20%);
@@ -85,12 +94,13 @@ button {
 }
 
 footer {
+    position: relative;
     background-color: var(--bg);
     color: white;
     width: 100%;
     padding: 10px;
+    margin: 20px 0px 0px;
     text-align: left;
-    margin-top: 20px;
     display: flex;
     bottom: 0;
 }
@@ -104,12 +114,13 @@ footer img {
 
 
 footer p {
-    position:absolute;
+    position: absolute;
     margin-left: 10px;
     border-left: 2px solid rgb(13, 250, 64);
     right: 50px;
     padding: 10px;
 }
+
 
 .menu {
     width: 200px;
@@ -121,5 +132,5 @@ footer p {
     top: 0;
     left: 0;
     display: block;
-    overflow-y: auto;
+    overflow: hidden;
 }
