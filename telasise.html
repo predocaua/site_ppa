@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=, initial-scale=1.0" />
     <title>tela 9</title>
     <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="CSST9.css" />
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
       rel="stylesheet"
@@ -16,10 +17,12 @@
   </head>
   <body id="tela-9">
     <header class="navbar">
-      <img id="logo" src="logo.svg" alt="Logo" />
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+
       <a href="#" class="btn-abrir" onclick="abrirMenu()">
         <i class="fas fa-solid fa-bars"></i>
       </a>
+
       <div class="barraPesquisa">
         <i class="fa fa-search"></i>
         <button type="submit" class="botao-pesquisa">buscar</button>
@@ -58,54 +61,60 @@
         </ul>
         <div class="image"></div>
       </nav>
+
       <i class="fas fa-solid fa-ball"></i>
       <h1>Disponibilidade de ambientes e materiais</h1>
       <p>Consulte a disponibilidade dos ambientes esportivos e dos materiais</p>
-      <div class="lista-ambiente">
-        <h2>ambientes esportivos</h2>
-        <input type="date" />
-        <select>
-          <option value="todos">Todos os Ambientes</option>
-        </select>
-        <div>
-          <img src="" alt="quadra" />
-          <h3>Quadra Poliesportiva</h3>
-          <span class="disponibilidade" id="disp-poli">disponivel</span>
-          <div class="msg-disp">
-            <h3>Livre no horário selecionado</h3>
-            <p>você pode realizar a reserva.</p>
+      <div class="d-flex flex-column">
+        <div class="d-flex space-between">
+          <h2>ambientes esportivos</h2>
+          <div id="select-date" class="d-flex flex-row">
+            <input type="date" />
+            <select>
+              <option value="todos">Todos os Ambientes</option>
+            </select>
           </div>
-          <p>Horário de ocupação</p>
-          <span>10:00 - 11:00 Aula de educação física</span> <br />
-          <span>14:00 - 16:00 Treinamento do ifba</span>
-          <span></span>
         </div>
-
-        <div>
-          <img src="" alt="ginasio" />
-          <h3>Ginasio</h3>
-          <span class="disponibilidade" id="disp-gi">ocupado</span>
-          <div class="msg-disp">
-            <h3>Em uso no horário selecionado</h3>
-            <p>O ambiente está ocupado no momento</p>
+        <div class="d-flex justify-center">
+          <div class="card">
+            <img src="" alt="quadra" />
+            <h3>Quadra Poliesportiva</h3>
+            <span class="disponibilidade" id="disp-poli">disponivel</span>
+            <div class="msg-disp">
+              <h3>Livre no horário selecionado</h3>
+              <p>você pode realizar a reserva.</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>10:00 - 11:00 Aula de educação física</span> <br />
+            <span>14:00 - 16:00 Treinamento do ifba</span>
+            <span></span>
           </div>
-          <p>Horário de ocupação</p>
-          <span>08:00 - 10:00 Volêi</span> <br />
-          <span>14:00 - 16:00 Basquete</span> <br />
-          <span>18:00 - 20:00 Treinamento de handebol</span>
-        </div>
-        <div>
-          <img src="" alt="piscina " />
-          <h3>Piscina</h3>
-          <span class="disponibilidade" id="disp-poli">disponivel</span>
-          <div class="msg-disp">
-            <h3>livre no horário selecionado</h3>
-            <p>Você pode realizar a reserva</p>
+          <div class="card">
+            <img src="" alt="ginasio" />
+            <h3>Ginasio</h3>
+            <span class="disponibilidade" id="disp-gi">ocupado</span>
+            <div class="msg-disp">
+              <h3>Em uso no horário selecionado</h3>
+              <p>O ambiente está ocupado no momento</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>08:00 - 10:00 Volêi</span> <br />
+            <span>14:00 - 16:00 Basquete</span> <br />
+            <span>18:00 - 20:00 Treinamento de handebol</span>
           </div>
-          <p>Horário de ocupação</p>
-          <span>14:30 - 16:15 Natação</span>
-          <span></span>
-          <span></span>
+          <div class="card">
+            <img src="" alt="piscina " />
+            <h3>Piscina</h3>
+            <span class="disponibilidade" id="disp-poli">disponivel</span>
+            <div class="msg-disp">
+              <h3>livre no horário selecionado</h3>
+              <p>Você pode realizar a reserva</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>14:30 - 16:15 Natação</span>
+            <span></span>
+            <span></span>
+          </div>
         </div>
       </div>
 
@@ -113,7 +122,7 @@
     </main>
 
     <footer>
-      <img class="logo" src="logoBranca.png" alt="Logo" />
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" />
       <p>Sistema institucional de controle esportivo.</p>
     </footer>
     <script src="menu.js"></script>
