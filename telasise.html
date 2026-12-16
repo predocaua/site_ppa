@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>tela 9</title>
+    <link rel="stylesheet" href="biblioteca.css" />
+    <link
+      href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="tela-9">
+    <header class="navbar">
+      <img id="logo" src="logo.svg" alt="Logo" />
+      <div class="barraPesquisa">
+        <i class="fa fa-search"></i>
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+        </form>
+      </div>
+      <input type="hidden" />
+    </header>
+
+    <main>
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a>
+        <ul>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>coc</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+        </ul>
+        <div class="image"></div>
+      </nav>
+      <i class="fas fa-solid fa-ball"></i>
+      <h1>Disponibilidade de ambientes e materiais</h1>
+      <p>Consulte a disponibilidade dos ambientes esportivos e dos materiais</p>
+      <div class="lista-ambiente">
+        <h2>ambientes esportivos</h2>
+        <input type="date" />
+        <select>
+          <option value="todos">Todos os Ambientes</option>
+        </select>
+        <div>
+          <img src="" alt="quadra" />
+          <h3>Quadra Poliesportiva</h3>
+          <span class="disponibilidade" id="disp-poli">disponivel</span>
+        </div>
+        <div></div>
+        <div></div>
+      </div>
+
+      <div class="lista-material"></div>
+    </main>
+
+    <footer>
+      <img class="logo" src="logoBranca.png" alt="Logo" />
+      <p>Sistema institucional de controle esportivo.</p>
+    </footer>
+    <script src="menu.js"></script>
+  </body>
+</html>
