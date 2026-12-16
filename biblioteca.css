@@ -193,7 +193,16 @@ footer p {
   height: 60pxpx;
   margin: 10px;
 }
+.navbar #logo + a {
+  position: absolute;
+  display: inline-block;
+  margin: 0;
+  left: 200px;
+  top: 60%;
+  transform: translateY(-50%);
 
+  color: azure;
+}
 .navbar .barraPesquisa {
   width: 400px;
   border: none;
