@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>tela 8</title>
+    <link rel="stylesheet" href="biblioteca.css" />
+    <link
+      href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="tela 8">
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+      <a href="#" class="btn-abrir" onclick="abrirMenu()">
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa">
+        <i class="fa fa-search"></i>
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+        </form>
+      </div>
+      <input type="hidden" />
+    </header>
+
+    <main>
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()"><i class="fa fa-sign-out-alt""></i> fechar menu</a>
+        <ul>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>coc</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i></a>
+          </li>
+        </ul>
+        <div class="image"></div>
+      </nav>
+      <i class="fas fa-solid fa-ball"></i>
+
+      <div class="titulo">
+        <div class="icone"></div>
+
+        <div>
+          <h1>Cadastrar Material esportivo</h1>
+
+          <p>
+            Preencha os dados abaixo para cadastrar um nome material esportivo no sistema.
+          </p>
+        </div>
+      </div>
+
+      <hr />
+
+    <form action="#" method="post">
+
+    <div class="formulario">
+
+      <div class="coluna">
+      <div class="campo">
+      <label for="codigo">Código do material *</label>
+      <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> <br>
+    <br>
+
+    <div class="coluna">
+      <div class="campo">
+      <label for="name">Nome do material*</label>
+      <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required> <br> <br>
+
+    <div class="coluna">
+      <div class="campo">
+      <label for="estado">Estado de conservação*</label>
+      <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required> <br> <br>
+
+    <div class="coluna">
+    <div class="campo">
+      <label for="categoria"> Categoria*</label>
+      <select id="categoria" name="categoria">
+      <option value="">Selecione uma categoria </option>
+      <option value="001"> Bolas de futebol</option>
+      <option value="002"> Bolas de volêi  </option>
+      <option value="003"> Bolas de basquete  </option>
+      <option value="004"> Cones de treinamento</option>
+      <option value="005"> Redes de volêi </option>
+      <option value="007"> Raquetes de tenis de mesa </option></select> <br> <br>
+    </div>
+
+    <div class="coluna">
+      <div class="campo">
+      <label for="marca"> Marca</label>
+      <input type="text" id="marca" name="marca" placeholder="Ex: penalty" required> <br> <br>
+
+
+  <div class="campo">
+     <label for="loc">local de armazenamento *</label>
+      <select id="loc" name="loc" required>
+      <option value="">Selecione o local de armazenamento</option>
+      <option value="almoxarifado">Almoxarifado </option>
+      <option value="deposito">Depósito</option>
+      <option value="outro">Outro</option> </select> <br> <br>
+    </div>
+
+    <div class="campo">
+    <label for="capacidade">Observações </label>
+    <input type="number" id="capacidade" name="capacidade" placeholder="Informações adicionais (opcional)...">
+    </div>
+    
+     <div class="botoes">
+      <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
+      <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
+    </div>
+</form>
+    </div>
+    </main>
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" />
+      <p>Sistema institucional de controle esportivo.</p>
+    </footer>
+    <script src="menu.js"></script>
+  </body>
+</html>
