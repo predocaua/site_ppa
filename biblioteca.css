@@ -80,7 +80,6 @@ main {
   display: inline-block;
   margin: 15px;
   align-items: center;
-  align-content: center;
   width: 40%;
   padding: 30px;
   background-color: var(--bg);
@@ -101,7 +100,6 @@ h2 {
   color: var(--bg);
   font-size: 20px;
   font-weight: 700;
-  text-transform: capitalize;
 }
 
 h3 {
@@ -245,16 +243,6 @@ footer p {
   outline: none;
   border: none;
   border-radius: 0px 10px 10px 0px;
-}
-
-#perfil-select {
-  border-radius: 20px;
-  display: block;
-  top: 50%;
-  right: 5px;
-  color: var(--bg);
-  transform: translateY(-50%);
-  cursor: pointer;
 }
 
 .menu-lateral {
