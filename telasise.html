@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>tela 9</title>
+    <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="CSST9.css" />
+    <link
+      href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="tela-9">
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+
+      <a href="#" class="btn-abrir" onclick="abrirMenu()">
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+
+      <div class="barraPesquisa">
+        <i class="fa fa-search"></i>
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+        </form>
+      </div>
+      <input type="hidden" />
+    </header>
+
+    <main>
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a>
+        <ul>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>coc</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+        </ul>
+        <div class="image"></div>
+      </nav>
+
+      <i class="fas fa-solid fa-ball"></i>
+      <h1>Disponibilidade de ambientes e materiais</h1>
+      <p>Consulte a disponibilidade dos ambientes esportivos e dos materiais</p>
+      <div class="d-flex flex-column">
+        <div class="d-flex space-between">
+          <h2>ambientes esportivos</h2>
+          <div id="select-date" class="d-flex flex-row">
+            <input type="date" />
+            <select>
+              <option value="todos">Todos os Ambientes</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex justify-center">
+          <div class="card">
+            <img src="" alt="quadra" />
+            <h3>Quadra Poliesportiva</h3>
+            <span class="disponibilidade" id="disp-poli">disponivel</span>
+            <div class="msg-disp">
+              <h3>Livre no horário selecionado</h3>
+              <p>você pode realizar a reserva.</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>10:00 - 11:00 Aula de educação física</span>
+            <span>14:00 - 16:00 Treinamento do ifba</span>
+            <span></span>
+          </div>
+          <div class="card">
+            <img src="" alt="ginasio" />
+            <h3>Ginasio</h3>
+            <span class="disponibilidade" id="disp-gi">ocupado</span>
+            <div class="msg-disp">
+              <h3>Em uso no horário selecionado</h3>
+              <p>O ambiente está ocupado no momento</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>08:00 - 10:00 Volêi</span>
+            <span>14:00 - 16:00 Basquete</span>
+            <span>18:00 - 20:00 Treinamento de handebol</span>
+          </div>
+          <div class="card">
+            <img src="" alt="piscina " />
+            <h3>Piscina</h3>
+            <span class="disponibilidade" id="disp-poli">disponivel</span>
+            <div class="msg-disp">
+              <h3>livre no horário selecionado</h3>
+              <p>Você pode realizar a reserva</p>
+            </div>
+            <p>Horário de ocupação</p>
+            <span>14:30 - 16:15 Natação</span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lista-material"></div>
+    </main>
+
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" />
+      <p>Sistema institucional de controle esportivo.</p>
+    </footer>
+    <script src="menu.js"></script>
+  </body>
+</html>
