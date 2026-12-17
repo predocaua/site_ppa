@@ -5,6 +5,7 @@
     <title>SICE - Início</title>
 
     <link rel="stylesheet" href="biblioteca.css" />
+    <link href="formulario.css" rel="stylesheet" />
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
       rel="stylesheet"
@@ -17,61 +18,73 @@
 
   <body>
     <main>
-      <h3>Sistema de Reservas</h3>
+      <h2>Sistema de Reservas</h2>
 
-      <div id="formEstudante" class="tela">
-        <form action="#sucesso" method="post">
+      <div class="">
+        <div class="formulario">
           <h1>Preencha seus dados:</h1>
+          <form action="#sucesso" method="post">
+            <div class="field">
+              <label for="campo-usuario">Usuário:</label>
+              <input type="text" required />
+            </div>
+            <div class="field">
+              <label for="campo-nome">Nome completo:</label>
+              <input type="text" required />
+            </div>
 
-          <label for="campo-usuario">Usuário:</label>
-          <input type="text" size="50" required /><br /><br />
+            <div class="field">
+              <label for="campo-email">E-mail institucional:</label>
+              <input type="text" name="email" required />
+            </div>
 
-          <label for="campo-nome">Nome completo:</label>
-          <input type="text" size="50" required /> <br />
-          <br />
+            <div class="field">
+              <label for="CPF">CPF:</label>
+              <input
+                type="text"
+                name="cpf"
+                pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
+                placeholder="123.456.789-00"
+                title="Formato: 123.456.789-00"
+                required
+              />
+            </div>
 
-          <label for="campo-email">E-mail institucional:</label>
-          <input type="text" name="email" size="50" required /> <br />
-          <br />
+            <div class="field">
+              <label for="campo-telefone">Telefone principal:</label>
+              <input
+                type="text"
+                name="telefone"
+                pattern="\d{2} \d{5}-\d{4}"
+                placeholder="** *****-****"
+                title="Use o formato: 11 91234-5678"
+                maxlength="13"
+                required
+              />
+            </div>
 
-          <label for="CPF">CPF:</label>
-          <input
-            type="text"
-            name="cpf"
-            pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
-            placeholder="123.456.789-00"
-            title="Formato: 123.456.789-00"
-            required
-          /><br />
-          <br />
+            <div class="field">
+              <label for="campo-telefone2"
+                >Telefone secundário (opcional):</label
+              >
+              <input
+                type="text"
+                name="telefone2"
+                pattern="\d{2} \d{5}-\d{4}"
+                placeholder="** *****-****"
+                title="Use o formato: 11 91234-5678"
+                maxlength="13"
+              />
+            </div>
+            <div class="field">
+              <label for="senha">Senha:</label>
+              <input type="password" name="senha" size="8" required />
+            </div>
 
-          <label for="campo-telefone">Telefone principal:</label>
-          <input
-            type="text"
-            name="telefone"
-            pattern="\d{2} \d{5}-\d{4}"
-            placeholder="** *****-****"
-            title="Use o formato: 11 91234-5678"
-            maxlength="13"
-            required
-          />
-
-          <label for="campo-telefone2">Telefone secundário (opcional):</label>
-          <input
-            type="text"
-            name="telefone2"
-            pattern="\d{2} \d{5}-\d{4}"
-            placeholder="** *****-****"
-            title="Use o formato: 11 91234-5678"
-            maxlength="13"
-          />
-          <label for="senha">Senha:</label>
-          <input type="password" name="senha" size="8" required /> <br />
-          <br />
-
-          <button type="submit" class="positiveButton">Criar</button>
-          <a href="/cadastro.html">Voltar</a>
-        </form>
+            <button type="submit" class="positiveButton">Criar</button>
+            <a href="/cadastro.html">Voltar</a>
+          </form>
+        </div>
       </div>
     </main>
   </body>

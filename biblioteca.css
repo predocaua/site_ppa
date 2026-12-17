@@ -27,33 +27,25 @@ main {
   align-items: center;
   justify-content: center;
   min-height: 100%;
+  margin: 0px;
 }
 
 .caixa {
-  display: flex;
   align-items: center;
   justify-content: center;
   width: 600px;
   padding: 10px 100px 100px;
   background-color: rgb(255, 255, 255);
   border-radius: 10px;
-  box-shadow: 0px 2px 2px rgb(180, 176, 176);
+  box-shadow: 0px 0px 5px rgb(180, 176, 176);
+  /* box-shadow: var(--shadow-elevation-medium); */
 }
 
-.caixa h1,
-.caixa h2,
-.caixa h3 {
+.caixa h1 {
   text-align: center;
+  text-transform: none;
   margin-bottom: 50px;
-}
-
-.sub-telas a {
-  text-align: center;
-  display: block;
-  text-decoration: none;
-  color: var(--bg);
-  margin: 10px;
-  font-size: 12px;
+  width: 100%;
 }
 
 .caixa input {
@@ -71,22 +63,44 @@ main {
 .caixa input ~ button {
   width: 80%;
   padding: 5px;
-  margin: 0px 10%;
-  margin-bottom: 10px;
+  margin: 10px 10%;
   border-radius: 5px;
 }
 
 .botao {
-  display: inline-block;
-  margin: 15px;
-  align-items: center;
-  width: 40%;
-  padding: 30px;
-  background-color: var(--bg);
+  padding: 0px;
+  width: 100%;
+  margin: 0px;
+  display: flex;
+}
 
+.botao > a > img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0px auto;
+  margin-bottom: 10px;
+}
+.botao > a {
+  border-radius: 5px;
+  width: 50%;
+  border: 1px solid var(--bg);
+  padding: 20px 40px;
+  display: inline-block;
   &:hover {
-    box-shadow: 10px 10px#1c7d2d;
+    background-color: hsl(0, 0%, 94%);
+    color: rgb(0, 0, 0);
+    box-shadow: var(--bg) 5px 5px 5px;
   }
+}
+
+.sub-telas a {
+  text-align: center;
+  display: block;
+  text-decoration: none;
+  color: var(--bg);
+  margin: 10px;
+  font-size: 12px;
 }
 
 h1 {
