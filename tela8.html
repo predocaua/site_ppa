@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=, initial-scale=1.0" />
     <title>tela 8</title>
     <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="formulario.css">
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
       rel="stylesheet"
@@ -14,7 +15,7 @@
       rel="stylesheet"
     />
   </head>
-  <body id="tela 8">
+  <body >
     <header class="navbar">
       <img id="logo" src="assets/logo.svg" alt="Logo" />
       <a href="#" class="btn-abrir" onclick="abrirMenu()">
@@ -27,7 +28,6 @@
           <input type="search" name="q" placeholder="Barra de pesquisa" />
         </form>
       </div>
-      <input type="hidden" />
     </header>
 
     <main>
@@ -56,12 +56,10 @@
             <a href="#"><i class="fa fa-search"></i></a>
           </li>
         </ul>
-        <div class="image"></div>
       </nav>
-      <i class="fas fa-solid fa-ball"></i>
 
-      <div class="titulo">
-        <div class="icone"></div>
+      <div class="title-out-form">
+        <img class="icone"></img>
 
         <div>
           <h1>Cadastrar Material esportivo</h1>
@@ -72,28 +70,31 @@
         </div>
       </div>
 
-      <hr />
+      
 
-    <form action="#" method="post">
 
     <div class="formulario">
+ <form action="">
 
       <div class="coluna">
       <div class="campo">
       <label for="codigo">Código do material *</label>
-      <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> <br>
-    <br>
+      <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> 
+      </div>
+      </div>
 
     <div class="coluna">
       <div class="campo">
       <label for="name">Nome do material*</label>
-      <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required> <br> <br>
-
+      <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required>  
+      </div>
+    </div>
     <div class="coluna">
       <div class="campo">
       <label for="estado">Estado de conservação*</label>
-      <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required> <br> <br>
-
+      <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required>  
+      </div>
+    </div>
     <div class="coluna">
     <div class="campo">
       <label for="categoria"> Categoria*</label>
@@ -104,14 +105,15 @@
       <option value="003"> Bolas de basquete  </option>
       <option value="004"> Cones de treinamento</option>
       <option value="005"> Redes de volêi </option>
-      <option value="007"> Raquetes de tenis de mesa </option></select> <br> <br>
+      <option value="007"> Raquetes de tenis de mesa </option></select>  
+    </div>
     </div>
 
     <div class="coluna">
       <div class="campo">
       <label for="marca"> Marca</label>
-      <input type="text" id="marca" name="marca" placeholder="Ex: penalty" required> <br> <br>
-
+      <input type="text" id="marca" name="marca" placeholder="Ex: penalty" required>  
+      </div>
 
   <div class="campo">
      <label for="loc">local de armazenamento *</label>
@@ -119,12 +121,13 @@
       <option value="">Selecione o local de armazenamento</option>
       <option value="almoxarifado">Almoxarifado </option>
       <option value="deposito">Depósito</option>
-      <option value="outro">Outro</option> </select> <br> <br>
+      <option value="outro">Outro</option> </select>  
     </div>
 
     <div class="campo">
     <label for="capacidade">Observações </label>
     <input type="number" id="capacidade" name="capacidade" placeholder="Informações adicionais (opcional)...">
+    </div>
     </div>
     
      <div class="botoes">

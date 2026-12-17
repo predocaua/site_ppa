@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=, initial-scale=1.0" />
     <title>tela 10</title>
     <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="formulario.css">
+
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
       rel="stylesheet"
@@ -14,7 +16,7 @@
       rel="stylesheet"
     />
   </head>
-  <body id="editar material">
+  <body>
     <header class="navbar">
       <img id="logo" src="assets/logo.svg" alt="Logo" />
       <div class="barraPesquisa">
@@ -24,11 +26,10 @@
           <input type="search" name="q" placeholder="Barra de pesquisa" />
         </form>
       </div>
-      <input type="hidden" />
     </header>
 
     <main>
-      <div class="titulo">
+      <div class="title-out-form">
         <div class="icone"></div>
 
         <div>
@@ -40,41 +41,45 @@
         </div>
       </div>
 
-      <hr />
+    
 
-      <form action="#" method="post">
+      
 
     <div class="formulario">
+      <form action="#" method="post">
 
       <div class="coluna">
       <div class="campo">
       <label for="codigo">Código do material *</label>
-      <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> <br>
-    <br>
+      <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> 
+      </div>
 
-    <div class="coluna">
+    
       <div class="campo">
       <label for="name">Nome do material*</label>
-      <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required> <br> <br>
-
+      <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required>  
+      </div>
+      </div>
     <div class="coluna">
       <div class="campo">
       <label for="estado">Estado de conservação*</label>
-      <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required> <br> <br>
-
+      <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required>  
+      </div>
        <div class="campo">
      <label for="loc">local de armazenamento *</label>
       <select id="loc" name="loc" required>
       <option value="">Selecione o local de armazenamento</option>
       <option value="almoxarifado">Almoxarifado </option>
       <option value="deposito">Depósito</option>
-      <option value="outro">Outro</option> </select> <br> <br>
+      <option value="outro">Outro</option> </select>  
+    </div>
     </div>
 
        <div class="botoes">
       <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
       <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
     </div>
+      </form>
  </main>
     <footer>
       <img class="logo" src="assets/logoBranca.png" alt="Logo" />

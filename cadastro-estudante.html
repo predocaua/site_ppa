@@ -22,23 +22,25 @@
 
       <div class="">
         <div class="formulario">
-          <h1>Preencha seus dados:</h1>
+          <h1 class="title-form">Preencha seus dados:</h1>
           <form action="#sucesso" method="post">
-            <div class="field">
+            <div class="coluna">
+              <div class="campo">
               <label for="campo-usuario">Usuário:</label>
               <input type="text" required />
             </div>
-            <div class="field">
+            <div class="campo">
               <label for="campo-nome">Nome completo:</label>
               <input type="text" required />
             </div>
 
-            <div class="field">
+            <div class="campo">
               <label for="campo-email">E-mail institucional:</label>
               <input type="text" name="email" required />
             </div>
-
-            <div class="field">
+            </div>
+            <div class="coluna">
+<div class="campo">
               <label for="CPF">CPF:</label>
               <input
                 type="text"
@@ -50,7 +52,7 @@
               />
             </div>
 
-            <div class="field">
+            <div class="campo">
               <label for="campo-telefone">Telefone principal:</label>
               <input
                 type="text"
@@ -63,10 +65,8 @@
               />
             </div>
 
-            <div class="field">
-              <label for="campo-telefone2"
-                >Telefone secundário (opcional):</label
-              >
+            <div class="campo">
+              <label for="campo-telefone2">Telefone secundário (opcional):</label>
               <input
                 type="text"
                 name="telefone2"
@@ -76,13 +76,18 @@
                 maxlength="13"
               />
             </div>
-            <div class="field">
+            <div class="campo">
               <label for="senha">Senha:</label>
               <input type="password" name="senha" size="8" required />
             </div>
+            </div>
 
-            <button type="submit" class="positiveButton">Criar</button>
+            
+            <div class="formulario-btn">
+              <button type="submit" class="positiveButton">Criar</button>
             <a href="/cadastro.html">Voltar</a>
+            </div>
+            
           </form>
         </div>
       </div>

@@ -9,10 +9,43 @@
   background-color: rgb(255, 255, 255);
   box-shadow: 0px 0px 10px rgb(180, 176, 176);
   border-radius: 25px;
+  overflow:hidden;
+}
+.title-out-form {
+  text-align: justify;
+  margin-bottom: 40px;
+  width: 100%;
+  padding: 10px;
+  border-bottom: 2px dashed var(--bg);
+}
+.title-form {
+  text-align: center;
+  margin-bottom: 40px;
+  width: 100%;
+  padding: 10px;
+  border-bottom: 2px dashed var(--bg);
+}
+.campo {
+  width: 200px;
+  margin: 10px;
+  padding: 10px;
+}
+.caixa-form{
+  display: flex;
+  position: relative
+}
+.coluna{
+ width: 45%;
+ top: 0;
+ margin: 0 15px;
+ display: inline-block;
 }
 
-.formulario h1 {
-  text-align: center;
-  margin-bottom: 50px;
-  width: 100%;
+.formulario-btn {
+  
+  &button{
+    transform: translateX(-50%);
+  }
+  
+  
 }
