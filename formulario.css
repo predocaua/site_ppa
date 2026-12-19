@@ -1,15 +1,13 @@
 .formulario {
-  max-width: 800px;
-  min-height: 500px;
-  max-height: 500px;
-  margin: 0 auto;
+  width: 800px;
+
+  margin: 50px auto;
   padding: 0px;
   display: flex;
   flex-direction: column;
   background-color: rgb(255, 255, 255);
   box-shadow: 0px 0px 10px rgb(180, 176, 176);
   border-radius: 25px;
-  overflow:hidden;
 }
 .title-out-form {
   text-align: justify;
@@ -26,26 +24,41 @@
   border-bottom: 2px dashed var(--bg);
 }
 .campo {
-  width: 200px;
+  width: 90%;
   margin: 10px;
   padding: 10px;
-}
-.caixa-form{
   display: flex;
-  position: relative
+  flex-direction: column;
+  gap: 10px;
+  &:has(input:required, select:required) label::after{
+     content: " *";
+    color: red;
+  }
+}
+.campo label {
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--bg);
+}
+
+.caixa-form{
+  display: grid;
+  padding: 10px;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 .coluna{
- width: 45%;
+ width: 100%;
  top: 0;
- margin: 0 15px;
- display: inline-block;
+ 
+ display: flex;
+ flex-direction: column;
 }
 
 .formulario-btn {
-  
-  &button{
-    transform: translateX(-50%);
-  }
-  
-  
+  margin: 10px;
+  grid-column: span 2;
+  display: flex;
+  justify-content: end;
+  gap: 10px;
 }

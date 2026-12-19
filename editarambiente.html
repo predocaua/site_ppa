@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=, initial-scale=1.0" />
     <title>editar ambiente</title>
-    <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="biblioteca_pedro.css" />
         <link rel="stylesheet" href="formulario.css">
 
     <link
@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
   </head>
-  <body id="editar material">
+  <body>
     <header class="navbar">
       <img id="logo" src="assets/logo.svg" alt="Logo" />
       <div class="barraPesquisa">
@@ -30,6 +30,13 @@
     </header>
 
     <main>
+      
+
+      
+
+      
+
+    <div class="formulario">
       <div class="title-out-form">
         <img class="icone"></img>
 
@@ -41,33 +48,27 @@
           </p>
         </div>
       </div>
-
-      
-
-      
-
-    <div class="formulario">
-<form action="#" method="post">
+<form action="#" class="caixa-form" method="post">
       <div class="coluna">
       <div class="campo">
-      <label for="codigo">Código do material *</label>
+      <label for="codigo">Código do material </label>
       <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> 
       </div>
       </div>
 
     <div class="coluna">
       <div class="campo">
-      <label for="name">Nome do material*</label>
+      <label for="name">Nome do material</label>
       <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required>  
       </div>
     </div>
     <div class="coluna">
       <div class="campo">
-      <label for="estado">Estado de conservação*</label>
+      <label for="estado">Estado de conservação</label>
       <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required>  
       </div>
        <div class="campo">
-     <label for="loc">local de armazenamento *</label>
+     <label for="loc">local de armazenamento</label>
       <select id="loc" name="loc" required>
       <option value="">Selecione o local de armazenamento</option>
       <option value="almoxarifado">Almoxarifado </option>
@@ -76,7 +77,7 @@
     </div>
     </div>
 
-       <div class="botoes">
+       <div class="formulario-btn">
       <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
       <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
     </div>

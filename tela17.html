@@ -1,0 +1,159 @@
+<!DOCTYPE html> <!-- diz ao navegador que é HTML5 -->
+<html lang="pt-br"> <!-- página em português do Brasil -->
+  <head> <!-- HEAD: informações da página (não aparecem na tela) -->
+    <meta charset="UTF-8" /> <!-- aceita acentos e ç -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- ajusta a página para o celular -->
+    <title>Tela 17 - Editar Ambiente</title> <!-- nome que aparece na aba do navegador -->
+    <link rel="stylesheet" href="biblioteca.css" /> <!-- CSS do grupo (header, footer, botões...) -->
+    <link rel="stylesheet" href="telas.css" /> <!-- CSS das telas 12 a 17 (por id) -->
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fa fa-search"> -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fas fa-bars"> -->
+  </head>
+  <body>
+    <!-- HEADER: barra verde do topo, igual em todas as telas -->
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" /> <!-- logo do Instituto Federal -->
+      <a href="#" class="btn-abrir" onclick="abrirMenu()"> <!-- botão ☰ que abre o menu -->
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa"> <!-- barra de pesquisa -->
+        <i class="fa fa-search"></i> <!-- lupa -->
+        <button type="submit" class="botao-pesquisa">buscar</button> <!-- botão buscar -->
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" /> <!-- campo de busca -->
+        </form>
+      </div>
+    </header>
+
+    <!-- MAIN: o conteúdo principal da página -->
+    <main>
+      <!-- NAV: menu lateral (escondido até clicar no ☰) -->
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Início</a>
+          </li>
+          <li>
+            <a href="tela14.html" class="ativo"><i class="fa fa-calendar"></i>Reservar Ambiente Esportivo</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cube"></i>Reservar Material Esportivo</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-search"></i>Consultar Disponibilidade</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-database"></i>Consultar o Estoque</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-user"></i>Login</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="tela12.html"><i class="fa fa-file-text"></i>Tela 12 - Emitir Relatório</a>
+          </li>
+          <li>
+            <a href="tela13.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+          </li>
+          <li>
+            <a href="tela14.html"><i class="fa fa-calendar-check-o"></i>Tela 14 - Reserva de Ambiente</a>
+          </li>
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+          </li>
+          <li>
+            <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
+          </li>
+          <li>
+            <a href="tela17.html" class="ativo"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== TELA 17: EDITAR AMBIENTE ========== -->
+      <div id="tela17" class="tela"> <!-- id da tela (o CSS usa esse id) -->
+        <div class="sub-telas"> <!-- manter a class -->
+          <div>
+            <div id="cabecalho-tela17"> <!-- título da tela com o ícone redondo -->
+              <span><i class="fa fa-cube"></i></span>
+              <div>
+                <h1>Editar Ambiente Esportivo</h1>
+                <p>Atualize as informações do ambiente esportivo selecionado.</p>
+              </div>
+            </div>
+
+            <!-- Formulário: os campos já vêm preenchidos (value); o editar.js salva e exclui -->
+            <form action="#" id="form-ambiente">
+              <div>
+                <label for="e-codigo"><i class="fa fa-barcode"></i> Código do ambiente *</label>
+                <input type="text" id="e-codigo" value="ESP-001" required />
+                <small>Informe o código de identificação do ambiente.</small>
+              </div>
+              <div>
+                <label for="e-responsavel"><i class="fa fa-user"></i> Responsável *</label>
+                <input type="text" id="e-responsavel" value="João Silva" required />
+                <small>Informe o nome do responsável pelo ambiente.</small>
+              </div>
+              <div>
+                <label for="e-nome"><i class="fa fa-building"></i> Nome do ambiente *</label>
+                <input type="text" id="e-nome" value="Piscina" required />
+                <small>Informe o nome do ambiente esportivo.</small>
+              </div>
+              <div>
+                <label for="e-capacidade"><i class="fa fa-users"></i> Capacidade *</label>
+                <input type="number" id="e-capacidade" value="50" required />
+                <small>Informe a capacidade máxima de pessoas.</small>
+              </div>
+              <div>
+                <label for="e-situacao"><i class="fa fa-check-circle"></i> Situação *</label>
+                <select id="e-situacao" required>
+                  <option>Disponível</option>
+                  <option>Em manutenção</option>
+                  <option>Indisponível</option>
+                </select>
+                <small>Selecione a situação atual do ambiente.</small>
+              </div>
+              <div>
+                <label for="e-local"><i class="fa fa-map-marker"></i> Tipo de local *</label>
+                <select id="e-local" required>
+                  <option>Piscina</option>
+                  <option>Quadra poliesportiva</option>
+                  <option>Ginásio poliesportivo</option>
+                </select>
+                <small>Selecione o tipo de local do ambiente.</small>
+              </div>
+              <div id="campo-descricao-ambiente"> <!-- ocupa as duas colunas -->
+                <label for="e-descricao"><i class="fa fa-file-text"></i> Descrição *</label>
+                <textarea id="e-descricao" rows="4" maxlength="500" required>Piscina semiolímpica com 5 raias, ideal para aulas de natação, hidroginástica e treinos.</textarea>
+                <small id="contador-descricao">0/500</small> <!-- conta as letras -->
+                <small>Informe uma descrição detalhada.</small>
+              </div>
+              <div id="botoes-ambiente">
+                <button type="button" class="negativeButton" id="btn-excluir"><i class="fa fa-trash"></i> Excluir ambiente</button> <!-- botão vermelho -->
+                <button type="submit" class="positiveButton" id="btn-salvar"><i class="fa fa-floppy-o"></i> Salvar alterações</button> <!-- botão verde -->
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER: rodapé verde, igual em todas as telas -->
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" /> <!-- logo branca -->
+      <p>Sistema institucional de controle esportivo.</p> <!-- texto do rodapé -->
+    </footer>
+
+    <!-- SCRIPTS: o JavaScript fica no fim da página -->
+    <script src="menu.js"></script>
+    <script src="comum.js"></script>
+    <script src="editar.js"></script>
+  </body>
+</html>

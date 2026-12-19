@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <title>SICE - Início</title>
 
-    <link rel="stylesheet" href="biblioteca.css" />
+    <link rel="stylesheet" href="biblioteca_pedro.css" />
     <link rel="stylesheet" href="formulario.css" />
 
     <link href="formulario.css" rel="stylesheet" />
@@ -22,24 +22,25 @@
   <body>
     <main>
       <h2>Sistema de Reservas</h2>
-      <div class="">
+      
         <div class="formulario">
           <h1 class="title-form">Preencha seus dados:</h1>
-          <form action="#sucesso" method="post">
+          <form action="#sucesso" class="caixa-form" method="post">
+            <div class="coluna">
             <div class="campo">
-              <label for="campo-usuario">Usuário:</label>
+              <label for="campo-usuario">Usuário</label>
               <input type="text" required />
             </div>
             <div class="campo">
-              <label for="campo-nome">Nome completo:</label>
+              <label for="campo-nome">Nome completo</label>
               <input type="text" required />
             </div>
             <div class="campo">
-              <label for="campo-email">E-mail:</label>
+              <label for="campo-email">E-mail</label>
               <input type="text" name="email" required />
             </div>
             <div class="campo">
-              <label for="CPF">CPF:</label>
+              <label for="CPF">CPF</label>
               <input
                 type="text"
                 name="cpf"
@@ -49,8 +50,10 @@
                 required
               />
             </div>
+            </div>
+            <div class="coluna">
             <div class="campo">
-              <label for="campo-telefone">Telefone principal:</label>
+              <label for="campo-telefone">Telefone principal</label>
               <input
                 type="text"
                 id="telefone"
@@ -64,7 +67,7 @@
             </div>
 
             <div class="campo">
-              <label for="campo-telefone2">Telefone secundário:</label>
+              <label for="campo-telefone2">Telefone secundário</label>
               <input
                 type="text"
                 name="telefone2"
@@ -75,12 +78,14 @@
               />
             </div>
             <div class="campo">
-              <label for="senha">Senha:</label>
+              <label for="senha">Senha</label>
               <input type="password" name="senha" size="8" required />
             </div>
-
+            </div>
+            <div class="formulario-btn">
             <button type="submit" class="positiveButton">Criar</button>
             <a href="/cadastro.html">Voltar</a>
+            </div>
           </form>
         </div>
       </div>

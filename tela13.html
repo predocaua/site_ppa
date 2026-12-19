@@ -1,0 +1,191 @@
+<!DOCTYPE html> <!-- diz ao navegador que é HTML5 -->
+<html lang="pt-br"> <!-- página em português do Brasil -->
+  <head> <!-- HEAD: informações da página (não aparecem na tela) -->
+    <meta charset="UTF-8" /> <!-- aceita acentos e ç -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- ajusta a página para o celular -->
+    <title>Tela 13 - Usuários</title> <!-- nome que aparece na aba do navegador -->
+    <link rel="stylesheet" href="biblioteca.css" /> <!-- CSS do grupo (header, footer, botões...) -->
+    <link rel="stylesheet" href="telas.css" /> <!-- CSS das telas 12 a 17 (por id) -->
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fa fa-search"> -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fas fa-bars"> -->
+  </head>
+  <body>
+    <!-- HEADER: barra verde do topo, igual em todas as telas -->
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" /> <!-- logo do Instituto Federal -->
+      <a href="#" class="btn-abrir" onclick="abrirMenu()"> <!-- botão ☰ que abre o menu -->
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa"> <!-- barra de pesquisa -->
+        <i class="fa fa-search"></i> <!-- lupa -->
+        <button type="submit" class="botao-pesquisa">buscar</button> <!-- botão buscar -->
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" /> <!-- campo de busca -->
+        </form>
+      </div>
+    </header>
+
+    <!-- MAIN: o conteúdo principal da página -->
+    <main>
+      <!-- NAV: menu lateral (escondido até clicar no ☰) -->
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Início</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-calendar"></i>Agendamentos</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cube"></i>Materiais Esportivos</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-university"></i>Ambientes Esportivos</a>
+          </li>
+          <li>
+            <a href="tela13.html" class="ativo"><i class="fa fa-user"></i>Usuários</a>
+          </li>
+          <li>
+            <a href="tela12.html"><i class="fa fa-bar-chart"></i>Relatórios</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cog"></i>Configurações</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-sign-out"></i>Sair</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="tela12.html"><i class="fa fa-file-text"></i>Tela 12 - Emitir Relatório</a>
+          </li>
+          <li>
+            <a href="tela13.html" class="ativo"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+          </li>
+          <li>
+            <a href="tela14.html"><i class="fa fa-calendar-check-o"></i>Tela 14 - Reserva de Ambiente</a>
+          </li>
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+          </li>
+          <li>
+            <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
+          </li>
+          <li>
+            <a href="tela17.html"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== TELA 13: USUÁRIOS ========== -->
+      <div id="tela13" class="tela"> <!-- id da tela (o CSS usa esse id) -->
+        <div class="sub-telas"> <!-- manter a class -->
+          <div>
+            <div id="cabecalho-tela13"> <!-- título da tela com o ícone redondo -->
+              <span><i class="fa fa-user"></i></span>
+              <div>
+                <h1>Gerenciar Usuários</h1>
+                <p>Visualize, edite e exclua os usuários do sistema.</p>
+              </div>
+            </div>
+
+            <div id="area-usuarios"> <!-- duas colunas: lista | formulários -->
+
+              <!-- Cartão da esquerda: busca e lista -->
+              <div id="lista-usuarios">
+                <form action="#" onsubmit="return false"> <!-- busca: o tela13.js filtra a tabela enquanto digita -->
+                  <div id="filtros-usuarios"> <!-- campo de busca | filtro de perfil -->
+                    <input type="search" id="busca-usuario" placeholder="Buscar por nome, matrícula ou e-mail..." />
+                    <select id="filtro-perfil">
+                      <option value="">Todos os perfis</option>
+                      <option>Estudante</option>
+                      <option>Professor</option>
+                      <option>Servidor</option>
+                    </select>
+                  </div>
+                </form>
+
+                <div id="tabela-usuarios">
+                  <table>
+                    <thead>
+                      <tr><th>Nome</th><th>Matrícula</th><th>E-mail</th><th>Perfil</th><th>Telefone</th><th>Ações</th></tr>
+                    </thead>
+                    <tbody id="linhas-usuarios"></tbody> <!-- as linhas e os botões de editar/excluir são criados pelo JavaScript -->
+                  </table>
+                </div>
+                <div id="rodape-tabela"> <!-- total | páginas -->
+                  <span id="total-usuarios"></span> <!-- "Mostrando X de Y usuários" -->
+                  <span id="paginacao"><button type="button">&lsaquo;</button><button type="button" class="positiveButton">1</button><button type="button">&rsaquo;</button></span>
+                </div>
+              </div>
+
+              <!-- Coluna da direita: editar e excluir -->
+              <div id="acoes-usuarios">
+
+                <div id="caixa-editar" class="escondido"> <!-- "escondido" = invisível (o JavaScript mostra) -->
+                  <h2><i class="fa fa-pencil"></i> Editar Usuário <button type="button" class="cancelar fechar-caixa">&times;</button></h2>
+                  <form action="#" id="form-usuario">
+                    <label for="u-nome">Nome completo</label>
+                    <input type="text" id="u-nome" required />
+                    <label for="u-matricula">Matrícula</label>
+                    <input type="text" id="u-matricula" required />
+                    <label for="u-email">E-mail</label>
+                    <input type="email" id="u-email" required />
+                    <div id="linha-perfil-telefone"> <!-- perfil | telefone, lado a lado -->
+                      <div>
+                        <label for="u-perfil">Perfil</label>
+                        <select id="u-perfil">
+                          <option>Estudante</option>
+                          <option>Professor</option>
+                          <option>Servidor</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label for="u-telefone">Telefone</label>
+                        <input type="tel" id="u-telefone" required />
+                      </div>
+                    </div>
+                    <div id="botoes-editar"> <!-- dois botões do mesmo tamanho -->
+                      <button type="button" class="cancelar">Cancelar</button> <!-- fecha o formulário -->
+                      <button type="submit" class="positiveButton">Salvar alterações</button> <!-- botão verde -->
+                    </div>
+                  </form>
+                </div>
+
+                <div id="caixa-excluir" class="escondido"> <!-- aviso de exclusão -->
+                  <h2><i class="fa fa-trash"></i> Excluir Usuário <button type="button" class="cancelar fechar-caixa">&times;</button></h2>
+                  <div id="corpo-excluir">
+                    <span id="icone-alerta">!</span> <!-- bolinha vermelha com ! -->
+                    <p>Tem certeza que deseja excluir o usuário <strong id="nome-excluir"></strong>?<br /><small>Essa ação não poderá ser desfeita.</small></p>
+                  </div>
+                  <div id="botoes-excluir">
+                    <button type="button" class="cancelar">Cancelar</button>
+                    <button type="button" class="negativeButton" id="confirmar-excluir">Excluir</button> <!-- botão vermelho -->
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER: rodapé verde, igual em todas as telas -->
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" /> <!-- logo branca -->
+      <p>Sistema institucional de controle esportivo.</p> <!-- texto do rodapé -->
+    </footer>
+
+    <!-- SCRIPTS: o JavaScript fica no fim da página -->
+    <script src="menu.js"></script>
+    <script src="comum.js"></script>
+    <script src="tela13.js"></script>
+  </body>
+</html>

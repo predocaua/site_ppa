@@ -1,0 +1,152 @@
+<!DOCTYPE html> <!-- diz ao navegador que é HTML5 -->
+<html lang="pt-br"> <!-- página em português do Brasil -->
+  <head> <!-- HEAD: informações da página (não aparecem na tela) -->
+    <meta charset="UTF-8" /> <!-- aceita acentos e ç -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- ajusta a página para o celular -->
+    <title>Tela 14 - Reserva de Ambiente</title> <!-- nome que aparece na aba do navegador -->
+    <link rel="stylesheet" href="biblioteca.css" /> <!-- CSS do grupo (header, footer, botões...) -->
+    <link rel="stylesheet" href="telas.css" /> <!-- CSS das telas 12 a 17 (por id) -->
+    <link
+      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fa fa-search"> -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fas fa-bars"> -->
+  </head>
+  <body>
+    <!-- HEADER: barra verde do topo, igual em todas as telas -->
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" /> <!-- logo do Instituto Federal -->
+      <a href="#" class="btn-abrir" onclick="abrirMenu()"> <!-- botão ☰ que abre o menu -->
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa"> <!-- barra de pesquisa -->
+        <i class="fa fa-search"></i> <!-- lupa -->
+        <button type="submit" class="botao-pesquisa">buscar</button> <!-- botão buscar -->
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" /> <!-- campo de busca -->
+        </form>
+      </div>
+    </header>
+
+    <!-- MAIN: o conteúdo principal da página -->
+    <main>
+      <!-- NAV: menu lateral (escondido até clicar no ☰) -->
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Início</a>
+          </li>
+          <li>
+            <a href="tela14.html" class="ativo"><i class="fa fa-calendar"></i>Reservar Ambiente Esportivo</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cube"></i>Reservar Material Esportivo</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-search"></i>Consultar Disponibilidade</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-database"></i>Consultar o Estoque</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-user"></i>Login</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="tela12.html"><i class="fa fa-file-text"></i>Tela 12 - Emitir Relatório</a>
+          </li>
+          <li>
+            <a href="tela13.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+          </li>
+          <li>
+            <a href="tela14.html" class="ativo"><i class="fa fa-calendar-check-o"></i>Tela 14 - Reserva de Ambiente</a>
+          </li>
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+          </li>
+          <li>
+            <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
+          </li>
+          <li>
+            <a href="tela17.html"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== TELA 14: RESERVA DE AMBIENTE ========== -->
+      <div id="tela14" class="tela"> <!-- id da tela (o CSS usa esse id) -->
+        <div class="sub-telas"> <!-- manter a class -->
+          <div>
+            <div id="cabecalho-tela14"> <!-- título da tela com o ícone redondo -->
+              <span><i class="fa fa-calendar-check-o"></i></span>
+              <div>
+                <h1>Reserva de Ambiente Esportivo</h1>
+                <p>Preencha os dados abaixo para solicitar a utilização de um espaço esportivo.</p>
+              </div>
+            </div>
+
+            <form action="#" id="form-reserva"> <!-- o tela14.js confere os dados e salva a reserva -->
+              <div id="colunas-reserva"> <!-- duas colunas: dados | calendário -->
+
+                <div> <!-- coluna da esquerda -->
+                  <h3><span>1</span> Selecione o ambiente esportivo</h3> <!-- o número fica numa bolinha verde -->
+                  <select id="r-ambiente" required>
+                    <option value="">Selecione um ambiente</option>
+                    <option>Piscina</option>
+                    <option>Quadra poliesportiva</option>
+                    <option>Ginásio poliesportivo</option>
+                  </select>
+
+                  <h3><span>3</span> Intervalo de horário</h3>
+                  <div id="horarios"> <!-- horário inicial | horário final -->
+                    <div>
+                      <label for="r-inicio"><i class="fa fa-clock-o"></i> Horário inicial</label>
+                      <input type="time" id="r-inicio" value="08:00" required />
+                    </div>
+                    <div>
+                      <label for="r-fim"><i class="fa fa-clock-o"></i> Horário final</label>
+                      <input type="time" id="r-fim" value="10:00" required />
+                    </div>
+                  </div>
+
+                  <h3><span>4</span> Responsável pela reserva</h3>
+                  <label for="r-cpf"><i class="fa fa-user"></i> CPF do responsável *</label>
+                  <!-- "pattern" obriga o formato do CPF; o tela14.js coloca pontos e traço sozinho -->
+                  <input type="text" id="r-cpf" pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" placeholder="000.000.000-00" title="Formato: 000.000.000-00" required />
+                  <small>Informe o CPF da pessoa responsável pela solicitação.</small>
+
+                  <h3><span>5</span> Descrição da atividade</h3>
+                  <label for="r-descricao"><i class="fa fa-file-text"></i> Descreva a finalidade da reserva *</label>
+                  <textarea id="r-descricao" rows="4" maxlength="500" placeholder="Informe a atividade que será realizada, quantidade de participantes e outras informações importantes..." required></textarea>
+                  <small id="contador">0/500</small> <!-- conta as letras digitadas -->
+                </div>
+
+                <div> <!-- coluna da direita -->
+                  <h3><span>2</span> Escolha a data da reserva</h3>
+                  <div id="calendario"></div> <!-- o tela14.js desenha os dias do mês -->
+                </div>
+
+              </div>
+              <button type="submit" class="positiveButton" id="btn-concluir"><i class="fa fa-calendar-check-o"></i> Concluir reserva</button> <!-- botão verde -->
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER: rodapé verde, igual em todas as telas -->
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" /> <!-- logo branca -->
+      <p>Sistema institucional de controle esportivo.</p> <!-- texto do rodapé -->
+    </footer>
+
+    <!-- SCRIPTS: o JavaScript fica no fim da página -->
+    <script src="menu.js"></script>
+    <script src="comum.js"></script>
+    <script src="tela14.js"></script>
+  </body>
+</html>

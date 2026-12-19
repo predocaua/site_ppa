@@ -1,0 +1,663 @@
+/* ==========================================================
+   telas.css  =  CSS DAS TELAS 12 A 17
+   Fica DEPOIS do biblioteca.css. Cada regra usa o ID de algo:
+   #tela12 ... #tela17 = cada tela   |   #nome-da-parte = uma parte da tela
+   ========================================================== */
+
+/* ===== MENU LATERAL (nav) =====  abre com o botão ☰ e fecha com "fechar" (menu.js) */
+.navbar {
+  z-index: 30; /* a barra do topo fica por cima do menu e do conteúdo */
+}
+.btn-abrir {
+  font-size: 22px; /* tamanho do ícone ☰ */
+  min-width: 24px; /* área de clique mínima (o botão continua clicável mesmo se o ícone demorar a carregar) */
+  min-height: 22px; /* altura mínima da área de clique */
+}
+.menu-lateral {
+  position: fixed; /* o menu fica fixo na tela, mesmo rolando a página */
+  top: 60px; /* começa logo abaixo da barra do topo (que tem 60px) */
+  bottom: 0; /* vai até o fim da tela */
+  left: 0; /* encostado na esquerda */
+  width: 250px; /* largura do menu */
+  padding: 10px; /* espaço interno */
+  background-color: white; /* fundo branco */
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.25); /* sombra do lado direito */
+  overflow-y: auto; /* se tiver muitos itens, aparece rolagem */
+  transform: translateX(-100%); /* escondido: empurrado 100% da sua largura para a esquerda */
+  transition: transform 0.3s; /* deslizar leva 0,3 segundo */
+  z-index: 20; /* fica acima do conteúdo da página */
+}
+.menu-lateral.aberto {
+  transform: translateX(0); /* aberto: volta para o lugar (a classe "aberto" é colocada pelo menu.js) */
+}
+#btn-fechar {
+  display: block; /* ocupa a linha toda */
+  margin-bottom: 10px; /* espaço embaixo */
+  text-align: right; /* texto "fechar" à direita */
+  color: red; /* vermelho */
+  text-decoration: none; /* sem sublinhado */
+  font-weight: 600; /* meio negrito */
+}
+.menu-lateral ul {
+  list-style: none; /* tira as bolinhas da lista */
+  margin: 0; /* sem margem */
+  padding: 0; /* sem espaço interno */
+}
+.menu-lateral li a {
+  display: block; /* o link ocupa a linha toda (área de clique maior) */
+  padding: 11px 12px; /* espaço interno */
+  border-radius: 5px; /* cantos arredondados */
+  color: darkgreen; /* texto verde escuro */
+  text-decoration: none; /* sem sublinhado */
+  font-weight: 600; /* meio negrito */
+}
+.menu-lateral li a i {
+  width: 24px; /* largura fixa para os textos ficarem alinhados */
+}
+.menu-lateral li a:hover {
+  background-color: #e6f1e8; /* verde bem claro ao passar o mouse */
+}
+.menu-lateral li.titulo-menu {
+  margin: 14px 0 6px; /* espaço em volta do título do grupo */
+  padding: 8px 12px 0; /* espaço interno */
+  border-top: 1px solid #ccc; /* linha separando do grupo de cima */
+  color: #666; /* cinza */
+  font-size: 12px; /* texto pequeno */
+  font-weight: 700; /* negrito */
+  text-transform: uppercase; /* tudo em maiúsculas */
+}
+.menu-lateral li a.ativo {
+  background-color: var(--bg); /* item da tela atual: fundo verde */
+  color: white; /* texto branco */
+}
+
+/* ===== PARTES IGUAIS EM TODAS AS TELAS ===== */
+#tela12, #tela13, #tela14, #tela15, #tela16, #tela17 {
+  max-width: 1200px; /* a tela não passa de 1200px de largura */
+  margin: 0 auto; /* centraliza na página */
+  padding: 10px 24px 20px; /* espaço interno */
+}
+
+/* Cartões brancos: cada parte principal das telas */
+#filtros-relatorio, #painel-relatorio, #lista-usuarios, #caixa-editar, #caixa-excluir,
+#form-reserva, #form-material, #form-ambiente, #servicos > div {
+  background-color: white; /* fundo branco */
+  border: 1px solid #ccc; /* borda cinza */
+  border-radius: 8px; /* cantos arredondados */
+  padding: 16px; /* espaço interno */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* sombrinha */
+}
+
+/* Faixa verde com o título do cartão */
+#filtros-relatorio h2, #painel-relatorio h2, #caixa-editar h2 {
+  margin: -16px -16px 14px; /* estica a faixa até as bordas do cartão */
+  padding: 10px 16px; /* espaço interno */
+  background-color: var(--bg); /* faixa verde */
+  color: white; /* texto branco */
+  border-radius: 8px 8px 0 0; /* arredonda só o topo */
+}
+#caixa-excluir h2 {
+  margin: -16px -16px 14px; /* estica a faixa até as bordas do cartão */
+  padding: 10px 16px; /* espaço interno */
+  background-color: red; /* faixa vermelha (aviso de exclusão) */
+  color: white; /* texto branco */
+  border-radius: 8px 8px 0 0; /* arredonda só o topo */
+}
+
+/* Campos de formulário (valem para todas as telas que têm formulário) */
+:is(#tela12, #tela13, #tela14, #tela16, #tela17) :is(input, select, textarea) {
+  display: block; /* um campo por linha */
+  width: 100%; /* ocupa a largura toda do cartão */
+  margin: 4px 0 12px; /* espaço em cima e embaixo */
+  padding: 8px; /* espaço interno */
+  border: 1px solid #bbb; /* borda cinza */
+  border-radius: 5px; /* cantos arredondados */
+  background-color: white; /* fundo branco */
+  font: inherit; /* usa a mesma fonte do site */
+}
+:is(#tela12, #tela13, #tela14, #tela16, #tela17) label {
+  display: block; /* o rótulo fica em cima do campo */
+  font-weight: 600; /* meio negrito */
+  color: var(--bg); /* verde */
+}
+:is(#tela12, #tela13, #tela14, #tela16, #tela17) form button {
+  margin-top: 6px; /* espaço em cima dos botões */
+  padding: 9px 16px; /* botão maior */
+}
+
+/* Tabelas (relatório e usuários) */
+#tabela-relatorio, #tabela-usuarios {
+  overflow-x: auto; /* se a tabela for larga, aparece rolagem só nela */
+}
+#tabela-relatorio table, #tabela-usuarios table {
+  width: 100%; /* tabela com a largura toda */
+  border-collapse: collapse; /* bordas das células coladas */
+  font-size: 13px; /* texto menor */
+}
+#tabela-relatorio th, #tabela-usuarios th {
+  background-color: #e6f1e8; /* cabeçalho verde claro */
+  color: darkgreen; /* texto verde escuro */
+  text-align: left; /* alinhado à esquerda */
+}
+#tabela-relatorio th, #tabela-relatorio td, #tabela-usuarios th, #tabela-usuarios td {
+  padding: 9px 6px; /* espaço dentro das células */
+  border-bottom: 1px solid #ddd; /* linha entre as linhas da tabela */
+}
+#tabela-relatorio .status {
+  padding: 2px 8px; /* etiqueta de status (criada pelo tela12.js) */
+  border-radius: 10px; /* bem arredondada */
+  background-color: #d5f2e0; /* verde claro = Confirmado */
+  color: darkgreen; /* texto verde escuro */
+}
+#tabela-relatorio .status.Pendente {
+  background-color: #ffebcc; /* laranja claro = Pendente */
+  color: #b35c00; /* texto laranja escuro */
+}
+#tabela-usuarios button {
+  padding: 4px 9px; /* botões pequenos de editar e excluir (criados pelo tela13.js) */
+}
+
+/* Mensagem rápida que aparece embaixo da tela (criada pelo comum.js) */
+#mensagem {
+  position: fixed; /* fica fixa na tela */
+  bottom: 20px; /* 20px do fundo */
+  left: 50%; /* começa no meio... */
+  transform: translateX(-50%); /* ...e centraliza de verdade */
+  max-width: 90%; /* não passa da tela */
+  padding: 12px 20px; /* espaço interno */
+  background-color: #153214; /* verde bem escuro */
+  color: white; /* texto branco */
+  border-radius: 8px; /* cantos arredondados */
+  z-index: 40; /* acima de tudo */
+}
+
+/* Parte escondida/mostrada pelo JavaScript */
+.escondido {
+  display: none; /* some da tela */
+}
+
+/* ===== TELA 12: RELATÓRIO ===== */
+#area-relatorio {
+  display: grid; /* duas colunas */
+  grid-template-columns: 1fr 1.3fr; /* filtros mais estreitos que o relatório */
+  gap: 16px; /* espaço entre as colunas */
+  align-items: start; /* cada cartão tem a altura do seu conteúdo */
+}
+
+/* ===== TELA 13: USUÁRIOS ===== */
+#area-usuarios {
+  display: grid; /* duas colunas */
+  grid-template-columns: 1.6fr 1fr; /* lista maior, formulário menor */
+  gap: 16px; /* espaço entre as colunas */
+  align-items: start; /* cada cartão tem a altura do seu conteúdo */
+}
+#acoes-usuarios {
+  display: grid; /* editar e excluir um embaixo do outro */
+  gap: 16px; /* espaço entre eles */
+}
+
+/* ===== TELA 14: RESERVA DE AMBIENTE ===== */
+#colunas-reserva {
+  display: grid; /* duas colunas */
+  grid-template-columns: 1fr 1fr; /* formulário | calendário */
+  gap: 28px; /* espaço entre as colunas */
+}
+#btn-concluir {
+  width: 100%; /* botão do tamanho do cartão */
+  margin-top: 16px; /* espaço em cima */
+  padding: 13px; /* botão alto */
+}
+#contador {
+  display: block; /* contador "0/500" numa linha só dele */
+  text-align: right; /* à direita */
+  color: #666; /* cinza */
+}
+#calendario {
+  padding: 10px; /* espaço interno */
+  border: 1px solid #ccc; /* borda cinza */
+  border-radius: 8px; /* cantos arredondados */
+}
+#calendario .mes {
+  display: flex; /* seta | mês | seta */
+  justify-content: space-between; /* espalha */
+  align-items: center; /* centraliza na vertical */
+}
+#calendario .dias {
+  display: grid; /* grade de 7 colunas = 7 dias da semana */
+  grid-template-columns: repeat(7, 1fr); /* colunas iguais */
+  gap: 4px; /* espaço entre os dias */
+  margin-top: 8px; /* espaço em cima */
+  text-align: center; /* números centralizados */
+}
+#calendario .dias button {
+  padding: 8px 0; /* botão de cada dia */
+  border: 0; /* sem borda */
+  background-color: transparent; /* sem fundo */
+  font-weight: normal; /* sem negrito */
+}
+#calendario .dias button:hover:not(:disabled) {
+  background-color: #e6f1e8; /* dia fica verde claro ao passar o mouse */
+}
+#calendario .dias button:disabled {
+  color: #aaa; /* dias que já passaram ficam cinza */
+  cursor: default; /* sem mãozinha */
+}
+#calendario .dias button.marcado {
+  background-color: darkgreen; /* dia escolhido: bolinha verde */
+  color: white; /* número branco */
+  border-radius: 20px; /* arredondado */
+}
+
+/* ===== TELA 15: INÍCIO ===== */
+#banner {
+  position: relative; /* referência para a foto e a legenda */
+  display: flex; /* texto à esquerda */
+  min-height: 300px; /* altura mínima */
+  overflow: hidden; /* corta o que passar dos cantos */
+  background-color: #e8f3ee; /* fundo verde bem claro */
+  border-radius: 8px; /* cantos arredondados */
+}
+#texto-banner {
+  position: relative; /* fica acima da foto */
+  z-index: 1; /* na frente da foto */
+  max-width: 55%; /* deixa espaço para a foto */
+  padding: 28px 36px; /* espaço interno */
+}
+#banner img {
+  position: absolute; /* foto solta no fundo do banner */
+  top: 0; /* encostada no topo */
+  right: 0; /* encostada na direita */
+  width: 55%; /* ocupa pouco mais da metade */
+  height: 100%; /* altura toda do banner */
+  object-fit: cover; /* a foto preenche sem deformar */
+  mask-image: linear-gradient(90deg, transparent, black 35%); /* a foto aparece suavemente da esquerda para a direita */
+}
+#legenda-banner {
+  position: absolute; /* solta no canto */
+  right: 0; /* direita */
+  bottom: 0; /* embaixo */
+  z-index: 2; /* na frente da foto */
+  max-width: 260px; /* largura máxima */
+  margin: 0; /* sem margem */
+  padding: 12px 20px; /* espaço interno */
+  background-color: rgba(6, 77, 54, 0.9); /* verde escuro quase sólido */
+  color: white; /* texto branco */
+}
+#servicos {
+  display: grid; /* três cartões lado a lado */
+  grid-template-columns: repeat(3, 1fr); /* colunas iguais */
+  gap: 16px; /* espaço entre os cartões */
+}
+#servicos > div {
+  display: flex; /* conteúdo em coluna */
+  flex-direction: column; /* um embaixo do outro */
+  justify-content: space-between; /* o botão vai para o fim do cartão */
+}
+#banner a, #servicos a {
+  display: inline-block; /* link com formato de botão */
+  padding: 10px 16px; /* espaço interno */
+  border-radius: 5px; /* cantos arredondados */
+  background-color: darkgreen; /* fundo verde escuro */
+  color: white; /* texto branco */
+  font-weight: 600; /* meio negrito */
+  text-align: center; /* texto centralizado */
+  text-decoration: none; /* sem sublinhado */
+}
+
+/* ===== TELAS 16 e 17: EDITAR MATERIAL E AMBIENTE ===== */
+#form-material, #form-ambiente {
+  display: grid; /* campos em duas colunas */
+  grid-template-columns: 1fr 1fr; /* colunas iguais */
+  gap: 0 28px; /* espaço entre as colunas */
+}
+#campo-descricao-material, #campo-descricao-ambiente, #botoes-material, #botoes-ambiente {
+  grid-column: 1 / -1; /* ocupa as duas colunas */
+}
+#botoes-material, #botoes-ambiente {
+  display: flex; /* botões lado a lado */
+  gap: 12px; /* espaço entre eles */
+  justify-content: flex-end; /* alinhados à direita */
+}
+#voltar-material, #voltar-ambiente {
+  display: inline-block; /* link comum */
+  margin-bottom: 10px; /* espaço embaixo */
+  color: darkgreen; /* verde escuro */
+  font-weight: 600; /* meio negrito */
+}
+
+/* ===== CELULAR (telas até 800px de largura) ===== */
+@media (max-width: 800px) {
+  .navbar .barraPesquisa {
+    width: 45%; /* barra de pesquisa menor */
+  }
+  .botao-pesquisa {
+    display: none; /* esconde o botão "buscar" (dá para buscar com Enter) */
+  }
+  .navbar #logo {
+    width: 100px; /* logo menor */
+    margin: 0; /* sem margem */
+  }
+  .navbar #logo + a {
+    left: 125px; /* o botão ☰ fica mais perto do logo */
+  }
+  #area-relatorio, #area-usuarios, #colunas-reserva, #servicos,
+  #form-material, #form-ambiente {
+    grid-template-columns: 1fr; /* tudo em uma coluna só */
+  }
+  #texto-banner {
+    max-width: 100%; /* texto usa a largura toda */
+  }
+  #banner img {
+    display: none; /* some a foto para não atrapalhar o texto */
+  }
+}
+
+/* ===== IMPRESSÃO (botão "Baixar PDF"): sai só o relatório ===== */
+@media print {
+  .navbar, footer, .menu-lateral, #filtros-relatorio, #cabecalho-tela12, #baixar-pdf, #fechar-painel, #aviso-relatorio, #mensagem {
+    display: none !important; /* esconde tudo que não é o relatório */
+  }
+  #area-relatorio {
+    display: block; /* o relatório ocupa a página toda */
+  }
+}
+
+/* ===== ESPAÇAMENTOS EXTRAS (um pouquinho de respiro entre os elementos) ===== */
+#area-relatorio, #area-usuarios, #acoes-usuarios {
+  gap: 20px; /* um pouco mais de espaço entre os cartões (antes era 16px) */
+}
+#colunas-reserva {
+  gap: 32px; /* mais espaço entre o formulário e o calendário (antes era 28px) */
+}
+#servicos {
+  gap: 20px; /* mais espaço entre os três cartões da tela inicial */
+}
+#banner {
+  margin-bottom: 20px; /* espaço entre o banner e o título "O que você pode fazer?" */
+}
+:is(#tela14, #tela16, #tela17) small {
+  display: block; /* o texto de ajuda fica numa linha só dele */
+  margin-bottom: 14px; /* espaço entre o texto de ajuda e o próximo campo */
+}
+:is(#tela12, #tela13, #tela14, #tela16, #tela17) h3 {
+  margin-top: 20px; /* espaço em cima dos títulos pequenos */
+  margin-bottom: 8px; /* espaço embaixo deles */
+}
+:is(#tela12, #tela13, #tela14, #tela16, #tela17) form button + button {
+  margin-left: 8px; /* espaço entre dois botões lado a lado */
+}
+#painel-relatorio p {
+  margin: 10px 0; /* espaço em volta dos textos do relatório */
+}
+#baixar-pdf {
+  margin-top: 8px; /* espaço em cima do botão "Baixar PDF" */
+}
+#caixa-excluir button {
+  margin-top: 8px; /* espaço em cima dos botões do aviso de exclusão */
+  margin-right: 8px; /* espaço entre eles */
+}
+#tabela-relatorio th, #tabela-relatorio td, #tabela-usuarios th, #tabela-usuarios td {
+  padding: 11px 8px; /* células da tabela um pouco mais folgadas */
+}
+.menu-lateral li {
+  margin-bottom: 4px; /* espaço entre os itens do menu */
+}
+#servicos > div p {
+  margin: 8px 0 16px; /* espaço em volta do texto dos cartões da tela inicial */
+}
+
+/* ==========================================================
+   VISUAL PARECIDO COM AS IMAGENS DAS TELAS
+   (ícones, bolinhas, caixas e botões). A estrutura do padrão
+   do grupo (head, header, nav, main, footer) não muda.
+   ========================================================== */
+
+/* Títulos em letras normais, como nas imagens (o biblioteca.css deixa cada palavra maiúscula) */
+:is(#tela12, #tela13, #tela14, #tela15, #tela16, #tela17) :is(h1, h2, h3) {
+  text-transform: none; /* mantém as maiúsculas como foram escritas */
+}
+
+/* Cabeçalho de cada tela: ícone redondo + título + subtítulo */
+:is(#cabecalho-tela12, #cabecalho-tela13, #cabecalho-tela14, #cabecalho-tela16, #cabecalho-tela17) {
+  display: flex; /* ícone ao lado do texto */
+  align-items: center; /* centraliza na vertical */
+  gap: 14px; /* espaço entre o ícone e o texto */
+  margin: 10px 0 20px; /* espaço em volta */
+}
+:is(#cabecalho-tela12, #cabecalho-tela13, #cabecalho-tela14, #cabecalho-tela16, #cabecalho-tela17) > span {
+  display: flex; /* centraliza o ícone dentro da bolinha */
+  align-items: center; /* centraliza na vertical */
+  justify-content: center; /* centraliza na horizontal */
+  flex-shrink: 0; /* a bolinha não encolhe */
+  width: 54px; /* largura da bolinha */
+  height: 54px; /* altura da bolinha */
+  border-radius: 50%; /* círculo */
+  background-color: var(--bg); /* verde */
+  color: white; /* ícone branco */
+  font-size: 24px; /* tamanho do ícone */
+}
+:is(#cabecalho-tela12, #cabecalho-tela13, #cabecalho-tela14, #cabecalho-tela16, #cabecalho-tela17) h1 {
+  margin: 0 0 4px; /* espaço embaixo do título */
+  color: #0b4a2f; /* verde bem escuro */
+  font-size: 28px; /* título maior */
+}
+:is(#cabecalho-tela12, #cabecalho-tela13, #cabecalho-tela14, #cabecalho-tela16, #cabecalho-tela17) p {
+  margin: 0; /* sem margem */
+  color: #4a6a8a; /* azul acinzentado, como no subtítulo das imagens */
+}
+
+/* Ícones dentro dos rótulos dos campos */
+:is(#tela12, #tela14, #tela16, #tela17) label i {
+  width: 18px; /* largura fixa para alinhar os textos */
+  margin-right: 6px; /* espaço entre o ícone e o texto */
+  color: var(--bg); /* ícone verde */
+}
+
+/* ----- Tela 12 ----- */
+#linha-periodo {
+  display: grid; /* data inicial | "até" | data final */
+  grid-template-columns: 1fr auto 1fr; /* o "até" ocupa só o necessário */
+  align-items: center; /* centraliza na vertical */
+  gap: 10px; /* espaço entre os três */
+}
+#btn-gerar, #baixar-pdf {
+  width: 100%; /* botão do tamanho do cartão */
+  padding: 12px; /* botão mais alto */
+}
+#btn-gerar i, #baixar-pdf i {
+  margin-right: 6px; /* espaço entre o ícone e o texto do botão */
+}
+#fechar-painel {
+  float: right; /* o X fica na direita da faixa verde */
+  color: white; /* branco */
+  text-decoration: none; /* sem sublinhado */
+}
+#aviso-relatorio {
+  padding: 12px; /* espaço interno */
+  border-radius: 6px; /* cantos arredondados */
+  background-color: #e3f4e8; /* verde bem claro */
+  color: #0b4a2f; /* texto verde escuro */
+}
+#aviso-relatorio i {
+  margin-right: 6px; /* espaço depois do ícone de informação */
+  font-size: 18px; /* ícone maior */
+}
+#exemplo-relatorio {
+  padding: 14px; /* espaço interno da "folha" */
+  border: 1px solid #ddd; /* borda cinza */
+  border-radius: 6px; /* cantos arredondados */
+}
+#logo-exemplo {
+  display: flex; /* logo | nome do sistema */
+  align-items: center; /* centraliza na vertical */
+  justify-content: space-between; /* um em cada ponta */
+}
+#logo-exemplo img {
+  height: 40px; /* altura do logo */
+}
+#logo-exemplo span {
+  color: darkgreen; /* verde escuro */
+  font-size: 12px; /* texto pequeno */
+  text-align: right; /* alinhado à direita */
+}
+
+/* ----- Tela 13 ----- */
+#filtros-usuarios {
+  display: grid; /* campo de busca | filtro */
+  grid-template-columns: 1fr 170px; /* a busca ocupa o resto */
+  gap: 10px; /* espaço entre os dois */
+}
+#rodape-tabela {
+  display: flex; /* total | páginas */
+  align-items: center; /* centraliza na vertical */
+  justify-content: space-between; /* um em cada ponta */
+  margin-top: 10px; /* espaço em cima */
+}
+#paginacao button {
+  margin-left: 4px; /* espaço entre os botões de página */
+  padding: 4px 10px; /* botões pequenos */
+}
+#caixa-editar h2 button, #caixa-excluir h2 button {
+  float: right; /* o X fica na direita da faixa */
+  padding: 0; /* sem espaço interno */
+  border: 0; /* sem borda */
+  background-color: transparent; /* sem fundo (o hover do botão não muda) */
+  color: white; /* branco */
+  font-size: 20px; /* X maior */
+  line-height: 1; /* altura da linha compacta */
+}
+#linha-perfil-telefone, #botoes-editar {
+  display: grid; /* duas colunas iguais */
+  grid-template-columns: 1fr 1fr; /* perfil | telefone  e  cancelar | salvar */
+  gap: 12px; /* espaço entre as colunas */
+}
+#tela13 #botoes-editar button {
+  margin: 6px 0 0; /* botões do mesmo tamanho, sem margem do lado */
+}
+#corpo-excluir {
+  display: flex; /* bolinha | texto */
+  align-items: center; /* centraliza na vertical */
+  gap: 12px; /* espaço entre a bolinha e o texto */
+}
+#icone-alerta {
+  display: flex; /* centraliza o ! */
+  align-items: center; /* centraliza na vertical */
+  justify-content: center; /* centraliza na horizontal */
+  flex-shrink: 0; /* não encolhe */
+  width: 34px; /* largura */
+  height: 34px; /* altura */
+  border-radius: 50%; /* círculo */
+  background-color: red; /* vermelho */
+  color: white; /* ! branco */
+  font-weight: bold; /* negrito */
+}
+#corpo-excluir small {
+  color: #666; /* texto cinza */
+}
+#botoes-excluir {
+  display: flex; /* botões lado a lado */
+  justify-content: flex-end; /* alinhados à direita */
+  gap: 10px; /* espaço entre eles */
+}
+
+/* ----- Tela 14 ----- */
+#form-reserva h3 > span {
+  display: inline-flex; /* bolinha com o número no meio */
+  align-items: center; /* centraliza na vertical */
+  justify-content: center; /* centraliza na horizontal */
+  width: 24px; /* largura */
+  height: 24px; /* altura */
+  margin-right: 8px; /* espaço entre a bolinha e o título */
+  border-radius: 50%; /* círculo */
+  background-color: var(--bg); /* verde */
+  color: white; /* número branco */
+  font-size: 13px; /* número pequeno */
+}
+#horarios {
+  display: grid; /* horário inicial | horário final */
+  grid-template-columns: 1fr 1fr; /* colunas iguais */
+  gap: 14px; /* espaço entre elas */
+}
+#tela14 {
+  padding-bottom: 110px; /* deixa espaço embaixo para o logo decorativo */
+  background: url(assets/marca.svg) no-repeat 0 100% / 90px; /* logo do IF no canto de baixo, como na imagem */
+}
+
+/* ----- Tela 15 ----- */
+#selo-banner {
+  display: inline-block; /* etiqueta do tamanho do texto */
+  margin: 0 0 6px; /* espaço embaixo */
+  padding: 6px 12px; /* espaço interno */
+  border-radius: 16px; /* bem arredondada */
+  background-color: #d5ecdd; /* verde claro */
+  color: #0b4a2f; /* texto verde escuro */
+  font-size: 12px; /* texto pequeno */
+  font-weight: 700; /* negrito */
+}
+#texto-banner h1 {
+  margin: 6px 0; /* espaço em volta */
+  font-size: 42px; /* título grande */
+}
+#texto-banner h2 {
+  margin: 0 0 12px; /* espaço embaixo */
+  color: #0b4a2f; /* verde bem escuro */
+  font-size: 26px; /* tamanho */
+}
+#texto-banner a {
+  padding: 12px 22px; /* botão maior */
+  border-radius: 25px; /* botão em formato de pílula */
+}
+#banner a i, #servicos a i {
+  margin: 0 6px; /* espaço em volta dos ícones dos botões */
+}
+#legenda-banner::after {
+  content: ""; /* cria uma barrinha embaixo da legenda */
+  display: block; /* em uma linha própria */
+  width: 36px; /* largura da barrinha */
+  height: 3px; /* altura da barrinha */
+  margin-top: 8px; /* espaço em cima */
+  background: linear-gradient(90deg, red 50%, #4fd08a 50%); /* metade vermelha, metade verde */
+}
+#titulo-servicos {
+  margin: 8px 0 16px; /* espaço em volta */
+  padding-left: 12px; /* espaço depois da barrinha */
+  border-left: 4px solid; /* barrinha do lado esquerdo */
+  border-image: linear-gradient(red 50%, var(--bg) 50%) 1; /* metade de cima vermelha, metade de baixo verde */
+}
+#titulo-servicos h2, #titulo-servicos p {
+  margin: 0; /* sem margem */
+}
+#servicos > div > span {
+  display: flex; /* centraliza o ícone */
+  align-items: center; /* centraliza na vertical */
+  justify-content: center; /* centraliza na horizontal */
+  width: 52px; /* largura da bolinha */
+  height: 52px; /* altura da bolinha */
+  border-radius: 50%; /* círculo */
+  background-color: #d5ecdd; /* verde claro */
+  color: #0b4a2f; /* ícone verde escuro */
+  font-size: 22px; /* tamanho do ícone */
+}
+#servicos a {
+  width: 100%; /* botão do tamanho do cartão */
+}
+
+/* ----- Telas 16 e 17 ----- */
+#contador-descricao {
+  text-align: right; /* contador à direita */
+  margin-bottom: 0; /* sem espaço embaixo */
+  color: #666; /* cinza */
+}
+#botoes-material {
+  display: grid; /* excluir em cima, salvar embaixo */
+  grid-template-columns: 1fr; /* uma coluna que ocupa a largura toda */
+  justify-items: end; /* o botão "Excluir" fica na direita */
+  gap: 12px; /* espaço entre os botões */
+}
+#botoes-material #btn-salvar {
+  width: 100%; /* "Salvar alterações" ocupa a largura toda, como na imagem */
+}
+#tela16 #botoes-material button, #tela17 #botoes-ambiente button {
+  margin: 0; /* sem margem extra */
+  padding: 10px 18px; /* botões mais altos */
+}

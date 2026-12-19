@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=, initial-scale=1.0" />
-    <title>tela 8</title>
-    <link rel="stylesheet" href="biblioteca.css" />
+    <title>cadastro material</title>
+    <link rel="stylesheet" href="biblioteca_pedro.css" />
+    <link rel="stylesheet" href="telas.css" />
     <link rel="stylesheet" href="formulario.css">
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
@@ -31,34 +32,56 @@
     </header>
 
     <main>
-      <nav class="menu-lateral">
-        <a href="#" id="btn-fechar" onclick="fecharMenu()"><i class="fa fa-sign-out-alt""></i> fechar menu</a>
-        <ul>
+        <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
           <li>
-            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+            <a href="tela15.html"><i class="fa fa-home"></i>Início</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>coc</a>
+            <a href="tela14.html" class="ativo"><i class="fa fa-calendar"></i>Reservar Ambiente Esportivo</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+            <a href="em_construcao.html"><i class="fa fa-cube"></i>Reservar Material Esportivo</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>sssss</a>
+            <a href="em_construcao.html"><i class="fa fa-search"></i>Consultar Disponibilidade</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>sssss</a>
+            <a href="em_construcao.html"><i class="fa fa-database"></i>Consultar o Estoque</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+            <a href="em_construcao.html"><i class="fa fa-user"></i>Login</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="tela12.html"><i class="fa fa-file-text"></i>Tela 12 - Emitir Relatório</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i></a>
+            <a href="tela13.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+          </li>
+          <li>
+            <a href="tela14.html"><i class="fa fa-calendar-check-o"></i>Tela 14 - Reserva de Ambiente</a>
+          </li>
+          <li>
+            <a href="tela15.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+          </li>
+          <li>
+            <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
+          </li>
+          <li>
+            <a href="tela17.html" class="ativo"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
           </li>
         </ul>
       </nav>
 
-      <div class="title-out-form">
+     
+
+      
+
+
+    <div class="formulario">
+       <div class="title-out-form">
         <img class="icone"></img>
 
         <div>
@@ -69,35 +92,27 @@
           </p>
         </div>
       </div>
-
-      
-
-
-    <div class="formulario">
- <form action="">
+ <form action="" class="caixa-form" method="post">
 
       <div class="coluna">
       <div class="campo">
-      <label for="codigo">Código do material *</label>
+      <label for="codigo">Código do material</label>
       <input type="text" id="codigo" name="codigo" placeholder="Ex: MAT005" required> 
       </div>
-      </div>
-
-    <div class="coluna">
+  
       <div class="campo">
-      <label for="name">Nome do material*</label>
+      <label for="name">Nome do material</label>
       <input type="text" id="name" name="nome" placeholder="Ex: bola de basquete" required>  
       </div>
-    </div>
-    <div class="coluna">
+    
       <div class="campo">
-      <label for="estado">Estado de conservação*</label>
+      <label for="estado">Estado de conservação </label>
       <input type="text" id="estado" name="estado" placeholder="Ex:Está conservado, sem rasgos..." required>  
       </div>
-    </div>
-    <div class="coluna">
+    
+
     <div class="campo">
-      <label for="categoria"> Categoria*</label>
+      <label for="categoria"> Categoria</label>
       <select id="categoria" name="categoria">
       <option value="">Selecione uma categoria </option>
       <option value="001"> Bolas de futebol</option>
@@ -116,7 +131,7 @@
       </div>
 
   <div class="campo">
-     <label for="loc">local de armazenamento *</label>
+     <label for="loc">local de armazenamento </label>
       <select id="loc" name="loc" required>
       <option value="">Selecione o local de armazenamento</option>
       <option value="almoxarifado">Almoxarifado </option>
@@ -126,11 +141,11 @@
 
     <div class="campo">
     <label for="capacidade">Observações </label>
-    <input type="number" id="capacidade" name="capacidade" placeholder="Informações adicionais (opcional)...">
+    <textarea id="capacidade" name="capacidade" placeholder="Informações adicionais (opcional)..."></textarea>
     </div>
     </div>
     
-     <div class="botoes">
+     <div class="formulario-btn">
       <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
       <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
     </div>

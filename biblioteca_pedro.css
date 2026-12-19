@@ -1,0 +1,263 @@
+@import "reset.css";
+
+* {
+  --bg: #1c7d2d;
+}
+
+body {
+  font-family:
+    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  width: 100%;
+  font-variant: normal;
+  background-color: rgb(234, 234, 234);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+.sub-telas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.caixa {
+  align-items: center;
+  justify-content: center;
+  width: 600px;
+  padding: 10px 100px 100px;
+  background-color: rgb(255, 255, 255);
+  border-radius: 10px;
+  box-shadow: 0px 0px 5px rgb(180, 176, 176);
+  /* box-shadow: var(--shadow-elevation-medium); */
+}
+
+.caixa h1 {
+  text-align: center;
+  text-transform: none;
+  margin-bottom: 50px;
+  width: 100%;
+}
+
+.caixa input {
+  width: 300px;
+  padding: 5px;
+  margin: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1px solid rgb(180, 176, 176);
+}
+.caixa label {
+  display: block;
+}
+
+.caixa .login ~ button {
+  width: 70%;
+  padding: 5px;
+  margin: 10px 15%;
+  border-radius: 5px;
+}
+.caixa .login {
+  width: 350px;
+  margin: 0px auto;
+}
+.botao {
+  padding: 0px;
+  width: 100%;
+
+  display: flex;
+}
+
+.botao > a > img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0px auto;
+  margin-bottom: 10px;
+}
+.botao > a {
+  border-radius: 5px;
+  width: 50%;
+  border: 1px solid var(--bg);
+  padding: 20px 40px;
+  display: inline-block;
+  &:hover {
+    background-color: hsl(0, 0%, 94%);
+    color: rgb(0, 0, 0);
+    box-shadow: var(--bg) 5px 5px 5px;
+  }
+}
+
+.sub-telas a {
+  text-align: center;
+  display: block;
+  text-decoration: none;
+  color: var(--bg);
+  margin: 10px;
+  font-size: 12px;
+}
+
+h1 {
+  color: var(--bg);
+  font-size: 25px;
+  font-weight: 900;
+  text-transform: capitalize;
+}
+
+h2 {
+  color: var(--bg);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+h3 {
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+button {
+  --bg: white;
+  --fg: darkgreen;
+  --border-color: black;
+  font-weight: 600;
+  transition-duration: 0.4s;
+  border-radius: 5px;
+  padding: 5px;
+  color: var(--fg);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg);
+  cursor: pointer;
+
+  &:hover {
+    --hover: color-mix(in srgb, var(--bg), black 20%);
+    background-color: var(--hover);
+    --border-color: var(--hover);
+  }
+
+  &.negativeButton {
+    --bg: red;
+    --fg: white;
+    --border-color: var(--bg);
+  }
+
+  &.positiveButton {
+    --bg: darkgreen;
+    --fg: white;
+    --border-color: var(--bg);
+  }
+}
+
+#logo {
+  width: 150px;
+  height: 100px;
+  margin: 10px;
+}
+
+footer {
+  position: relative;
+  background-color: var(--bg);
+  color: white;
+  width: 100%;
+  padding: 10px;
+  margin: 20px 0px 0px;
+  text-align: left;
+  display: flex;
+  bottom: 0;
+}
+
+footer img {
+  width: auto;
+  height: 60px;
+  margin-right: 10px;
+  display: inline-block;
+}
+
+footer p {
+  position: absolute;
+  margin-left: 10px;
+  border-left: 2px solid rgb(13, 250, 64);
+  right: 50px;
+  padding: 10px;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  justify-content: space-between;
+  background-color: var(--bg);
+  color: white;
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  box-shadow: 0px 2px 2px rgb(180, 176, 176);
+}
+
+.navbar #logo {
+  width: 150px;
+  height: 60pxpx;
+  margin: 10px;
+}
+.navbar #logo + a {
+  position: absolute;
+  display: inline-block;
+  margin: 0;
+  left: 200px;
+  top: 60%;
+  transform: translateY(-50%);
+
+  color: azure;
+}
+.navbar .barraPesquisa {
+  width: 400px;
+  border: none;
+  position: relative;
+}
+
+.barraPesquisa input[type="search"] {
+  border: none;
+  align-self: center;
+  padding: 5px 25px;
+  border-radius: 10px;
+  width: 100%;
+  color: var(--bg);
+  flex: 1;
+  font-size: 16px;
+  outline: none;
+}
+
+.barraPesquisa > i {
+  position: absolute;
+  display: inline-block;
+  top: 50%;
+  left: 5px;
+  color: var(--bg);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.botao-pesquisa {
+  position: absolute;
+  display: inline-block;
+  transform: translateY(-50%);
+  top: 50%;
+  background-color: rgb(21, 50, 20);
+  color: white;
+  font-size: 14px;
+  right: 0px;
+  margin: 0;
+  padding: 6.2px 5px;
+  outline: none;
+  border: none;
+  border-radius: 0px 10px 10px 0px;
+}
+

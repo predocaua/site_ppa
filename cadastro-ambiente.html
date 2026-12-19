@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=, initial-scale=1.0" />
-    <title>tela 7</title>
-    <link rel="stylesheet" href="biblioteca.css" />
+    <title>cadastro ambiente</title>
+    <link rel="stylesheet" href="biblioteca_pedro.css" />
     <link rel="stylesheet" href="formulario.css">
     <link
       href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
@@ -15,7 +15,7 @@
       rel="stylesheet"
     />
   </head>
-  <body id="tela 7">
+  <body >
     <header class="navbar">
       <img id="logo" src="assets/logo.svg" alt="Logo" />
       <a href="#" class="btn-abrir" onclick="abrirMenu()">
@@ -59,7 +59,13 @@
         <div class="image"></div>
       </nav>
 
-      <div class="title-out-form">
+     
+
+
+    
+
+    <div class="formulario">
+       <div class="title-out-form">
         <img class="icone"></img>
 
         <div>
@@ -71,27 +77,21 @@
           </p>
         </div>
       </div>
-
-
-    
-
-    <div class="formulario">
-    <form action="#" method="post">
+    <form action="#" class="caixa-form" method="post">
       <div class="coluna">
       <div class="campo">
-      <label for="codigo">Código do local *</label>
+      <label for="codigo">Código do local</label>
       <input type="text" id="codigo" name="codigo" placeholder="Ex: LOC005" required> 
     </div>
-    </div>
+    
 
-    <div class="coluna">
       <div class="campo">
-      <label for="name">Nome do local *</label>
+      <label for="name">Nome do local</label>
       <input type="text" id="name" name="nome" placeholder="Ex: Ginásio de esporte" required> 
     </div>
 
       <div class="campo">
-      <label for="responsavel">Responsável *</label>
+      <label for="responsavel">Responsável</label>
       <input type="text" id="responsavel"name="responsavel" placeholder="Nome do responsável"required> 
     </div>
     
@@ -112,7 +112,7 @@
     </div>
 
   <div class="campo">
-     <label for="tipo">Tipo de local *</label>
+     <label for="tipo">Tipo de local </label>
       <select id="tipo" name="tipo" required>
       <option value="">Selecione o tipo de local</option>
       <option value="quadra">Quadra</option>
@@ -123,11 +123,11 @@
     </div>
 
     <div class="campo">
-    <label for="capacidade"> Capacidade (opcional) </label>
+    <label for="capacidade"> Capacidade (opcional)</label>
     <input type="number" id="capacidade" name="capacidade" placeholder="Ex: 100 pessoas">
     </div>
     </div>
-    <div class="botoes">
+    <div class="formulario-btn"> 
       <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
       <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
     </div>
