@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=, initial-scale=1.0" />
+    <title>tela 10</title>
+    <link rel="stylesheet" href="biblioteca.css" />
+    <link
+      href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body id="tela 10">
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+      <a href="#" class="btn-abrir" onclick="abrirMenu()">
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa">
+        <i class="fa fa-search"></i>
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+        </form>
+      </div>
+      <input type="hidden" />
+    </header>
+
+    <main>
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()"><i class="fa fa-sign-out-alt""></i> fechar menu</a>
+        <ul>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>coc</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>sssss</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+          </li>
+          <li>
+            <a href="#"><i class="fa fa-search"></i></a>
+          </li>
+        </ul>
+        <div class="image"></div>
+      </nav>
+      <i class="fa fa-ball"></i>
+          <section>
+
+            <h1>Reservar Material Esportivo</h1>
+
+            <p>
+                Selecione o material desejado, a data e o horário
+                da sua reserva.
+            </p>
+            <section>
+
+            <h2>1. Selecione o material</h2>
+
+            <form>
+
+                <input type="search"
+                placeholder="Buscar por nome do material...">
+
+                <select>
+                    <option>Todos os esportes</option>
+                    <option>Futebol</option>
+                    <option>Vôlei</option>
+                    <option>Basquete</option>
+                </select>
+
+            </form>
+
+            <nav>
+                <a href="#">Todos</a>
+                <a href="#">Bolas</a>
+                <a href="#">Redes e Raquetes</a>
+                <a href="#">Equipamentos</a>
+                <a href="#">Outros</a>
+            </nav>
+
+            <table border="1">
+
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Categoria</th>
+                        <th>Disponível</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Bola de Basquete</td>
+                        <td>Bolas</td>
+                        <td>8 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Bola de Futebol</td>
+                        <td>Bolas</td>
+                        <td>12 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Bola de Vôlei</td>
+                        <td>Bolas</td>
+                        <td>10 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Raquete de Tênis de Mesa</td>
+                        <td>Raquetes e Redes</td>
+                        <td>5 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Rede de Vôlei</td>
+                        <td>Redes e Equipamentos</td>
+                        <td>3 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Cones de Treinamento</td>
+                        <td>Equipamentos</td>
+                        <td>15 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Halteres (par)</td>
+                        <td>Equipamentos</td>
+                        <td>4 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Bomba de Ar</td>
+                        <td>Outros</td>
+                        <td>4 unidades</td>
+                        <td>
+                            <a href="#reserva">Reservar</a>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p>
+                <a href="#">Anterior</a>
+                <a href="#">1</a>
+                <a href="#">Próximo</a>
+            </p>
+
+        </section>
+
+   <section id="reserva">
+   <h2>Resumo da Reserva</h2>
+            <form>
+
+                <fieldset>
+
+                    <legend>Dados da Reserva</legend>
+
+                    <label for="material">Material:</label>
+                    <input type="text" id="material"
+                    value="Bola de Basquete" readonly>
+
+                    <br><br>
+
+                    <label for="data">Data da reserva:</label>
+                    <input type="date" id="data">
+
+                    <br><br>
+
+                    <label for="horario">Horário:</label>
+
+                    <select id="horario">
+                        <option>08:00 às 10:00</option>
+                        <option>10:00 às 12:00</option>
+                        <option>14:00 às 16:00</option>
+                        <option>16:00 às 18:00</option>
+                    </select>
+
+                    <br><br>
+
+                    <label for="local">Local de retirada:</label>
+
+                    <select id="local">
+                        <option>Administração Esportiva - IFBA Barreiras</option>
+                        <option>Quadra Esportiva</option>
+                        <option>Almoxarifado</option>
+                    </select>
+
+                    <br><br>
+
+                    <button type="submit">Confirmar Reserva</button>
+
+                </fieldset>
+
+            </form>
+
+        </section>
+
+        <section>
+
+            <h2>Informações importantes</h2>
+
+            <ul>
+                <li>O material deve ser retirado no horário agendado.</li>
+                <li>A devolução deve ser feita na mesma localização.</li>
+                <li>Em caso de imprevistos, entre em contato com o setor responsável.</li>
+                <li>O uso é exclusivo para a comunidade do IFBA.</li>
+            </ul>
+
+        </section>
+      </main>
+      <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" />
+      <p>Sistema institucional de controle esportivo.</p>
+    </footer>
+    <script src="menu.js"></script>
+  </body>
+</html>
