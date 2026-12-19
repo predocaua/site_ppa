@@ -1,0 +1,182 @@
+<!DOCTYPE html> <!-- diz ao navegador que é HTML5 -->
+<html lang="pt-br"> <!-- página em português do Brasil -->
+  <head> <!-- HEAD: informações da página (não aparecem na tela) -->
+    <meta charset="UTF-8" /> <!-- aceita acentos e ç -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- ajusta a página para o celular -->
+    <title>Tela 12 - Relatório</title> <!-- nome que aparece na aba do navegador -->
+    <link rel="stylesheet" href="biblioteca.css" /> <!-- CSS do grupo (header, footer, botões...) -->
+    <link rel="stylesheet" href="telas.css" /> <!-- CSS das telas 12 a 17 (por id) -->
+    <!-- ícones: <i class="fa fa-search"> -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    /> <!-- ícones: <i class="fas fa-bars"> -->
+  </head>
+  <body>
+    <!-- HEADER: barra verde do topo, igual em todas as telas -->
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" /> <!-- logo do Instituto Federal -->
+      <a href="#" class="btn-abrir" onclick="abrirMenu()"> <!-- botão ☰ que abre o menu -->
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa"> <!-- barra de pesquisa -->
+        <i class="fa fa-search"></i> <!-- lupa -->
+        <button type="submit" class="botao-pesquisa">buscar</button> <!-- botão buscar -->
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" /> <!-- campo de busca -->
+        </form>
+      </div>
+    </header>
+
+    <!-- MAIN: o conteúdo principal da página -->
+    <main>
+      <!-- NAV: menu lateral (escondido até clicar no ☰) -->
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+          <li>
+            <a href="index.html"><i class="fa fa-home"></i>Início</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-calendar-check"></i>Agendamentos</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cube"></i>Materiais Esportivos</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-university"></i>Ambientes Esportivos</a>
+          </li>
+          <li>
+            <a href="tela13.html"><i class="fa fa-user"></i>Usuários</a>
+          </li>
+          <li>
+            <a href="/relatorio.html" class="ativo"><i class="fas fa-chart-bar"></i>Relatórios</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fa fa-cog"></i>Configurações</a>
+          </li>
+          <li>
+            <a href="em_construcao.html"><i class="fas fa-sign-out-alt"></i>Sair</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="/relatorio.html" class="ativo"><i class="fas fa-chart-bar"></i>Tela 12 - Emitir Relatório</a>
+          </li>
+          <li>
+            <a href="tela13.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+          </li>
+          <li>
+            <a href="reserva-ambiente.html"><i class="far fa-calendar-check"></i>Tela 14 - Reserva de Ambiente</a>
+          </li>
+          <li>
+            <a href="index.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+          </li>
+          <li>
+            <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
+          </li>
+          <li>
+            <a href="tela17.html"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== TELA 12: RELATÓRIO ========== -->
+      <div id="tela12" class="tela"> <!-- id da tela (o CSS usa esse id) -->
+        <div class="sub-telas"> <!-- manter a class -->
+          <div>
+            <div id="cabecalho-tela12"> <!-- título da tela com o ícone redondo -->
+              <span><i class=" far fa-file-alt"></i></span>
+              <div>
+                <h1>Emitir Relatório</h1>
+                <p>Gere relatórios do sistema para acompanhar o uso dos ambientes, materiais esportivos, agendamentos e usuários. Acesso restrito ao administrador.</p>
+              </div>
+            </div>
+
+            <div id="area-relatorio"> <!-- duas colunas: filtros | relatório -->
+
+              <!-- Cartão da esquerda: filtros -->
+              <div id="filtros-relatorio">
+                <h2><i class=" far fa-file-alt"></i> Filtros do Relatório</h2>
+                <form action="#" id="form-relatorio"> <!-- o tela12.js gera o relatório ao enviar -->
+                  <label for="f-tipo"><i class="fa fa-calendar"></i> Tipo de Relatório *</label>
+                  <select id="f-tipo" required> <!-- "required" = campo obrigatório -->
+                    <option>Agendamentos por Ambiente</option>
+                  </select>
+
+                  <label for="f-de"><i class="fa fa-calendar"></i> Período *</label>
+                  <div id="linha-periodo"> <!-- data inicial | até | data final -->
+                    <input type="date" id="f-de" value="2026-10-01" required />
+                    <span>até</span>
+                    <input type="date" id="f-ate" value="2026-10-31" required />
+                  </div>
+
+                  <label for="f-ambiente"><i class="fa fa-university"></i> Ambiente (opcional)</label>
+                  <select id="f-ambiente">
+                    <option value="">Todos os ambientes</option>
+                    <option>Piscina</option>
+                    <option>Quadra poliesportiva</option>
+                    <option>Ginásio poliesportivo</option>
+                  </select>
+
+                  <label for="f-status"><i class="fa fa-tag"></i> Status (opcional)</label>
+                  <select id="f-status">
+                    <option value="">Todos os status</option>
+                    <option>Confirmado</option>
+                    <option>Pendente</option>
+                  </select>
+
+                  <label for="f-formato"><i class=" far fa-file-alt"></i> Formato do arquivo</label>
+                  <select id="f-formato">
+                    <option>PDF</option>
+                  </select>
+
+                  <button type="submit" class="positiveButton" id="btn-gerar"><i class=" far fa-file-alt"></i> Gerar Relatório</button> <!-- botão verde -->
+                </form>
+              </div>
+
+              <!-- Cartão da direita: o relatório (o tela12.js preenche a tabela) -->
+              <div id="painel-relatorio">
+                <h2><i class=" far fa-file-alt"></i> Relatório <a href="index.html" id="fechar-painel" title="Fechar"><i class="fa fa-times"></i></a></h2>
+                <p id="aviso-relatorio"><i class="fa fa-info-circle"></i> Selecione os filtros ao lado e clique em "Gerar Relatório" para visualizar o resultado.</p>
+                <h3>Exemplo de relatório (após geração)</h3>
+
+                <div id="exemplo-relatorio"> <!-- folha do relatório -->
+                  <div id="logo-exemplo">
+                    <img src="assets/logoColorido.svg" alt="Instituto Federal" />
+                    <span><strong>SICE</strong><br />Sistema Integrado de Controle Estudantil</span>
+                  </div>
+                  <h3>Relatório de Agendamentos por Ambiente</h3>
+                  <p id="resumo"></p> <!-- período, ambiente e status escolhidos -->
+
+                  <!-- Tabela: tr = linha, th = título da coluna, td = célula -->
+                  <div id="tabela-relatorio">
+                    <table>
+                      <thead>
+                        <tr><th>Data</th><th>Horário</th><th>Evento</th><th>Responsável</th><th>Status</th></tr>
+                      </thead>
+                      <tbody id="linhas-relatorio"></tbody> <!-- as linhas são criadas pelo JavaScript -->
+                    </table>
+                  </div>
+                  <p id="gerado"></p> <!-- data e hora da geração -->
+                </div>
+                <button type="button" id="baixar-pdf"><i class=" far fa-file-alt"></i> Baixar PDF</button> <!-- abre a impressão: escolha "Salvar como PDF" -->
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER: rodapé verde, igual em todas as telas -->
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" /> <!-- logo branca -->
+      <p>Sistema institucional de controle esportivo.</p> <!-- texto do rodapé -->
+    </footer>
+
+    <!-- SCRIPTS: o JavaScript fica no fim da página -->
+    <script src="menu.js"></script>
+    <script src="comum.js"></script>
+    <script src="tela12.js"></script>
+  </body>
+</html>

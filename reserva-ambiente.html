@@ -6,10 +6,7 @@
     <title>Tela 14 - Reserva de Ambiente</title> <!-- nome que aparece na aba do navegador -->
     <link rel="stylesheet" href="biblioteca.css" /> <!-- CSS do grupo (header, footer, botões...) -->
     <link rel="stylesheet" href="telas.css" /> <!-- CSS das telas 12 a 17 (por id) -->
-    <link
-      href="https://maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
-      rel="stylesheet"
-    /> <!-- ícones: <i class="fa fa-search"> -->
+   <!-- ícones: <i class="fa fa-search"> -->
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
       rel="stylesheet"
@@ -38,10 +35,10 @@
         <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
         <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
           <li>
-            <a href="tela15.html"><i class="fa fa-home"></i>Início</a>
+            <a href="index.html"><i class="fa fa-home"></i>Início</a>
           </li>
           <li>
-            <a href="tela14.html" class="ativo"><i class="fa fa-calendar"></i>Reservar Ambiente Esportivo</a>
+            <a href="reserva-ambiente.html" class="ativo"><i class="fa fa-calendar-check"></i>Reservar Ambiente Esportivo</a>
           </li>
           <li>
             <a href="em_construcao.html"><i class="fa fa-cube"></i>Reservar Material Esportivo</a>
@@ -53,20 +50,19 @@
             <a href="em_construcao.html"><i class="fa fa-database"></i>Consultar o Estoque</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-user"></i>Login</a>
-          </li>
+            <a href="/login.html"><i class="fa fa-user"></i>Login</a>          </li>
           <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
           <li>
-            <a href="tela12.html"><i class="fa fa-file-text"></i>Tela 12 - Emitir Relatório</a>
+            <a href="/relatorio.html"><i class=" far fa-file-alt"></i>Tela 12 - Emitir Relatório</a>
           </li>
           <li>
             <a href="tela13.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
           </li>
           <li>
-            <a href="tela14.html" class="ativo"><i class="fa fa-calendar-check-o"></i>Tela 14 - Reserva de Ambiente</a>
+            <a href="reserva-ambiente.html" class="ativo"><i class="far fa-calendar-check"></i>Tela 14 - Reserva de Ambiente</a>
           </li>
           <li>
-            <a href="tela15.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
+            <a href="index.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
           </li>
           <li>
             <a href="tela16.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
@@ -82,7 +78,7 @@
         <div class="sub-telas"> <!-- manter a class -->
           <div>
             <div id="cabecalho-tela14"> <!-- título da tela com o ícone redondo -->
-              <span><i class="fa fa-calendar-check-o"></i></span>
+              <span><i class="far fa-calendar-check"></i></span>
               <div>
                 <h1>Reserva de Ambiente Esportivo</h1>
                 <p>Preencha os dados abaixo para solicitar a utilização de um espaço esportivo.</p>
@@ -120,7 +116,7 @@
                   <small>Informe o CPF da pessoa responsável pela solicitação.</small>
 
                   <h3><span>5</span> Descrição da atividade</h3>
-                  <label for="r-descricao"><i class="fa fa-file-text"></i> Descreva a finalidade da reserva *</label>
+                  <label for="r-descricao"><i class=" far fa-file-alt"></i> Descreva a finalidade da reserva *</label>
                   <textarea id="r-descricao" rows="4" maxlength="500" placeholder="Informe a atividade que será realizada, quantidade de participantes e outras informações importantes..." required></textarea>
                   <small id="contador">0/500</small> <!-- conta as letras digitadas -->
                 </div>
@@ -131,7 +127,7 @@
                 </div>
 
               </div>
-              <button type="submit" class="positiveButton" id="btn-concluir"><i class="fa fa-calendar-check-o"></i> Concluir reserva</button> <!-- botão verde -->
+              <button type="submit" class="positiveButton" id="btn-concluir"><i class=" far fa-calendar-check-o"></i> Concluir reserva</button> <!-- botão verde -->
             </form>
           </div>
         </div>

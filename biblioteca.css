@@ -3,7 +3,8 @@
    Vale para head, header, nav, main e footer de TODAS as telas.
    Não mexa aqui: o CSS de cada tela está no arquivo telas.css
    ========================================================== */
-@import "reset.css"; /*
+@import "reset.css"; /*reseta configurações basicas de CSS*/
+
 * {
   box-sizing: border-box; /* padding e borda entram dentro da largura/altura do elemento */
 }

@@ -1,0 +1,215 @@
+<!doctype html>
+<!-- diz ao navegador que é HTML5 -->
+<html lang="pt-br">
+  <!-- página em português do Brasil -->
+  <head>
+    <!-- HEAD: informações da página (não aparecem na tela) -->
+    <meta charset="UTF-8" />
+    <!-- aceita acentos e ç -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- ajusta a página para o celular -->
+    <title>Tela 15 - Início</title>
+    <!-- nome que aparece na aba do navegador -->
+    <link rel="stylesheet" href="biblioteca.css" />
+    <!-- CSS do grupo (header, footer, botões...) -->
+    <link rel="stylesheet" href="telas.css" />
+    <!-- CSS das telas 12 a 17 (por id) -->
+    <!-- ícones: <i class="fa fa-search"> -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+      rel="stylesheet"
+    />
+    <!-- ícones: <i class="fas fa-bars"> -->
+  </head>
+  <body>
+    <!-- HEADER: barra verde do topo, igual em todas as telas -->
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+      <!-- logo do Instituto Federal -->
+      <a href="#" class="btn-abrir" onclick="abrirMenu()">
+        <!-- botão ☰ que abre o menu -->
+        <i class="fas fa-solid fa-bars"></i>
+      </a>
+      <div class="barraPesquisa">
+        <!-- barra de pesquisa -->
+        <i class="fa fa-search"></i>
+        <!-- lupa -->
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <!-- botão buscar -->
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+          <!-- campo de busca -->
+        </form>
+      </div>
+    </header>
+
+    <!-- MAIN: o conteúdo principal da página -->
+    <main>
+      <!-- NAV: menu lateral (escondido até clicar no ☰) -->
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a>
+        <!-- fecha o menu -->
+        <ul>
+          <!-- lista de links; a classe "ativo" marca a tela atual -->
+          <li>
+            <a href="/index.html" class="ativo"
+              ><i class="fa fa-home"></i>Início</a
+            >
+          </li>
+          <li>
+            <a href="/reserva-ambiente.html"
+              ><i class="fa fa-calendar-check"></i>Reservar Ambiente
+              Esportivo</a
+            >
+          </li>
+          <li>
+            <a href="em_construcao.html"
+              ><i class="fa fa-cube"></i>Reservar Material Esportivo</a
+            >
+          </li>
+          <li>
+            <a href="em_construcao.html"
+              ><i class="fa fa-search"></i>Consultar Disponibilidade</a
+            >
+          </li>
+          <li>
+            <a href="em_construcao.html"
+              ><i class="fa fa-database"></i>Consultar o Estoque</a
+            >
+          </li>
+          <li>
+            <a href="/login.html"><i class="fa fa-user"></i>Login</a>
+          </li>
+          <li class="titulo-menu">Todas as telas</li>
+          <!-- título do grupo -->
+          <li>
+            <a href="/relatorio.html"
+              ><i class="far fa-file-text"></i>Tela 12 - Emitir Relatório</a
+            >
+          </li>
+          <li>
+            <a href="tela13.html"
+              ><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a
+            >
+          </li>
+          <li>
+            <a href="reserva-ambiente.html"
+              ><i class="far fa-calendar-check"></i>Tela 14 - Reserva de
+              Ambiente</a
+            >
+          </li>
+          <li>
+            <a href="index.html" class="ativo"
+              ><i class="fa fa-home"></i>Tela 15 - Início</a
+            >
+          </li>
+          <li>
+            <a href="tela16.html"
+              ><i class="fa fa-cube"></i>Tela 16 - Editar Material</a
+            >
+          </li>
+          <li>
+            <a href="tela17.html"
+              ><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <!-- ========== TELA 15: INÍCIO ========== -->
+      <div id="tela15" class="tela">
+        <!-- id da tela (o CSS usa esse id) -->
+        <div class="sub-telas">
+          <!-- manter a class -->
+          <div>
+            <div id="banner">
+              <!-- faixa de boas-vindas com a foto -->
+              <div id="texto-banner">
+                <p id="selo-banner">
+                  <i class="far fa-calendar-check-o"></i> SISTEMA DE RESERVAS
+                </p>
+                <!-- etiqueta verde -->
+                <h1>Bem-vindo!</h1>
+                <h2>ao Sistema Integrado de Controle Estudantil</h2>
+                <p>
+                  Aqui você pode reservar espaços esportivos, solicitar
+                  materiais, consultar a disponibilidade e acompanhar o estoque,
+                  tudo de forma simples, rápida e segura.
+                </p>
+                <a href="em_construcao.html"
+                  ><i class="fa fa-user"></i> Fazer login
+                  <i class="fa fa-arrow-right"></i
+                ></a>
+                <!-- link com cara de botão -->
+              </div>
+              <img src="assets/quadra.jpg" alt="Quadra poliesportiva" />
+              <!-- foto da quadra -->
+              <p id="legenda-banner">
+                Mais esporte, saúde e integração na nossa instituição.
+              </p>
+            </div>
+
+            <div id="titulo-servicos">
+              <!-- título com a barrinha vermelha e verde -->
+              <h2>O que você pode fazer?</h2>
+              <p>Acesse rapidamente os principais serviços do sistema.</p>
+            </div>
+
+            <div id="servicos">
+              <!-- três cartões lado a lado -->
+              <div>
+                <span><i class="far fa-calendar-check-o"></i></span>
+                <!-- ícone numa bolinha verde clara -->
+                <h3>Reservar Ambiente Esportivo</h3>
+                <p>
+                  Solicite a reserva de um espaço esportivo, como piscina,
+                  quadra ou ginásio.
+                </p>
+                <a href="reserva-ambiente.html"
+                  ><i class="far fa-calendar-check-o"></i> Fazer reserva
+                  <i class="fa fa-arrow-right"></i
+                ></a>
+              </div>
+              <div>
+                <span><i class="fa fa-cube"></i></span>
+                <h3>Reservar Material Esportivo</h3>
+                <p>
+                  Solicite o uso de materiais esportivos disponíveis na
+                  instituição.
+                </p>
+                <a href="em_construcao.html"
+                  ><i class="fa fa-cube"></i> Fazer reserva
+                  <i class="fa fa-arrow-right"></i
+                ></a>
+              </div>
+              <div>
+                <span><i class="fa fa-search"></i></span>
+                <h3>Consultar Disponibilidade</h3>
+                <p>
+                  Verifique os horários disponíveis de ambientes e materiais
+                  esportivos.
+                </p>
+                <a href="em_construcao.html"
+                  ><i class="fa fa-search"></i> Consultar
+                  <i class="fa fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER: rodapé verde, igual em todas as telas -->
+    <footer>
+      <img class="logo" src="assets/logoBranca.png" alt="Logo" />
+      <!-- logo branca -->
+      <p>Sistema institucional de controle esportivo.</p>
+      <!-- texto do rodapé -->
+    </footer>
+
+    <!-- SCRIPTS: o JavaScript fica no fim da página -->
+    <script src="menu.js"></script>
+    <script src="comum.js"></script>
+  </body>
+</html>

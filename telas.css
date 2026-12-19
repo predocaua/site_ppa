@@ -115,7 +115,7 @@
   background-color: white; /* fundo branco */
   font: inherit; /* usa a mesma fonte do site */
 }
-:is(#tela12, #tela13, #tela14, #tela16, #tela17) label {
+:is( #tela12, #tela13, #tela14, #tela16, #tela17) label {
   display: block; /* o rótulo fica em cima do campo */
   font-weight: 600; /* meio negrito */
   color: var(--bg); /* verde */

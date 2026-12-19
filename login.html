@@ -5,8 +5,10 @@
     <title>SICE - Início</title>
 
     <link rel="stylesheet" href="biblioteca_pedro.css" />
+        <link rel="stylesheet" href="telas.css">
+
     <link
-      href="//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css"
+      href=" "
       rel="stylesheet"
     />
     <link
@@ -16,6 +18,16 @@
   </head>
 
   <body>
+    <header class="navbar">
+      <img id="logo" src="assets/logo.svg" alt="Logo" />
+      <div class="barraPesquisa">
+        <i class="fa fa-search"></i>
+        <button type="submit" class="botao-pesquisa">buscar</button>
+        <form action="#resultados" method="get">
+          <input type="search" name="q" placeholder="Barra de pesquisa" />
+        </form>
+      </div>
+    </header>
     <main>
       <h3>Sistema de Reservas</h3>
 

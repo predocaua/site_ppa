@@ -79,6 +79,7 @@ function gerarCalendario() {
             ) {
 
                 botao.textContent = dia + " (Ocupado)";
+                botao.classList.add("ocupado");
 
             }
 
@@ -87,6 +88,7 @@ function gerarCalendario() {
         if (diaSelecionado == dataCompleta) {
 
             botao.textContent = dia + " (Selecionado)";
+            botao.classList.add("selecionado");
 
         }
         botao.addEventListener("click", function() {
