@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>tela 10</title>
+<link rel="stylesheet" href="biblioteca.css" />
+
+<link rel="stylesheet" href="teste.css" />
+<link
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+rel="stylesheet"
+/>
+</head>
+<body>
+<!-- TOPO -->
+<header class="navbar">
+<img id="logo" src="assets/logo.svg" alt="Logo IFBA" />
+<a href="#menu-lateral" class="btn-abrir"><i class="fa fa-bars"></i></a>
+<div class="barraPesquisa">
+<i class="fa fa-search"></i>
+<button type="submit" class="botao-pesquisa">buscar</button>
+<form action="#resultados" method="get">
+<input type="search" name="q" placeholder="Buscar no SiCE..." />
+</form>
+</div>
+</header>
+<!-- MENU LATERAL (abre com o menu e fecha com "fechar", só com CSS) -->
+<nav class="menu-lateral" id="menu-lateral">
+<a href="#" id="btn-fechar"><i class="fa fa-times"></i> fechar</a>
+<ul>
+<li><a href="#"><i class="fa fa-home"></i>Início</a></li>
+<li><a href="#"><i class="fa fa-calendar-alt"></i>Agendamentos</a></li>
+<li><a href="#" class="ativo"><i class="fa fa-box"></i>Materiais Esportivos</a></li>
+<li><a href="#"><i class="fa fa-university"></i>Ambientes Esportivos</a></li>
+<li><a href="#"><i class="fa fa-users"></i>Usuários</a></li>
+<li><a href="#"><i class="fa fa-chart-bar"></i>Relatórios</a></li>
+<li><a href="#"><i class="fa fa-cog"></i>Configurações</a></li>
+</ul>
+</nav>
+<!-- CONTEÚDO -->
+<main id="tela10">
+<div id="cabecalho-tela10">
+<span><i class="fa fa-box"></i></span>
+<div>
+<h1>Reservar Material Esportivo</h1>
+<p>Selecione o material desejado, a data e o horário da sua reserva.</p>
+</div>
+</div>
+<div id="colunas-material">
+<!-- 1. LISTA DE MATERIAIS -->
+<section id="lista-materiais">
+<h2><span>1</span>Selecione o material</h2>
+<form id="filtros-materiais">
+<input type="search" placeholder="Buscar por nome do material..." />
+<select>
+<option>Todos os esportes</option>
+<option>Futebol</option>
+<option>Vôlei</option>
+<option>Basquete</option>
+</select>
+</form>
+<nav id="abas-categoria">
+<a href="#" class="ativa">Todos</a>
+<a href="#">Bolas</a>
+<a href="#">Redes e Raquetes</a>
+<a href="#">Equipamentos</a>
+<a href="#">Outros</a>
+</nav>
+<div id="tabela-materiais">
+<table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Categoria</th>
+<th>Disponível</th>
+<th>Ações</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><i class="fa fa-basketball-ball"></i>Bola de
+Basquete</td><td>Bolas</td><td><span class="estoque">8
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-futbol"></i>Bola de
+Futebol</td><td>Bolas</td><td><span class="estoque">12
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-volleyball-ball"></i>Bola de
+Vôlei</td><td>Bolas</td><td><span class="estoque">10
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-table-tennis"></i>Raquete de Tênis de
+Mesa</td><td>Raquetes e Redes</td><td><span class="estoque baixo">5
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-border-all"></i>Rede de Vôlei</td><td>Redes e
+Equipamentos</td><td><span class="estoque baixo">3
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-flag"></i>Cones de
+Treinamento</td><td>Equipamentos</td><td><span class="estoque">15
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-dumbbell"></i>Halteres
+(par)</td><td>Equipamentos</td><td><span class="estoque baixo">4
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+<tr><td><i class="fa fa-wind"></i>Bomba de
+Ar</td><td>Outros</td><td><span class="estoque baixo">4
+unidades</span></td><td><a href="#form-reserva"><i class="fa
+fa-calendar-alt"></i>Reservar</a></td></tr>
+</tbody>
+</table>
+</div>
+<div id="rodape-tabela" class="d-flex space-between">
+<span>Mostrando 1 a 8 de 8 materiais</span>
+<div id="paginacao" class="d-flex">
+<a href="#">&lsaquo;</a>
+<a href="#" class="ativa">1</a>
+<a href="#">&rsaquo;</a>
+</div>
+</div>
+</section>
+<!-- COLUNA DA DIREITA -->
+<div id="coluna-direita">
+<section id="form-reserva">
+<h2><i class="fa fa-calendar-alt"></i> Resumo da Reserva</h2>
+<form id="select-date">
+<label for="material"><i class="fa fa-box"></i>Material</label>
+<input type="text" id="material" value="Bola de Basquete" readonly />
+<label for="data"><i class="fa fa-calendar-alt"></i>Data da reserva</label>
+<input type="date" id="data" />
+<label for="horario"><i class="fa fa-clock"></i>Horário</label>
+<select id="horario">
+<option>08:00 às 10:00</option>
+<option>10:00 às 12:00</option>
+<option>14:00 às 16:00</option>
+<option>16:00 às 18:00</option>
+</select>
+<label for="local"><i class="fa fa-map-marker-alt"></i>Local de retirada</label>
+<select id="local">
+<option>Administração Esportiva - IFBA Barreiras</option>
+<option>Quadra Esportiva</option>
+<option>Almoxarifado</option>
+</select>
+<button type="submit" id="btn-confirmar" class="positiveButton">
+<i class="fa fa-calendar-check"></i> Confirmar Reserva
+</button>
+</form>
+</section>
+<section id="info-importantes">
+<h2><i class="fa fa-info-circle"></i> Informações importantes</h2>
+<ul>
+<li>O material deve ser retirado no horário agendado.</li>
+<li>A devolução deve ser feita na mesma localização.</li>
+<li>Em caso de imprevistos, entre em contato com o setor responsável.</li>
+<li>O uso é exclusivo para a comunidade do IFBA.</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<!-- RODAPÉ -->
+<footer>
+    <img class="logo" src="assets/logoBranca.png" alt="Logo IFBA" />
+<p>Sistema institucional de controle esportivo.</p>
+</footer>
+</body>
+</html>
