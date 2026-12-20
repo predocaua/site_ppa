@@ -11,6 +11,7 @@
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
 rel="stylesheet"
 />
+<link rel="stylesheet" href="telas.css"/>
  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
@@ -20,7 +21,7 @@ rel="stylesheet"
 <!-- TOPO -->
 <header class="navbar">
 <img id="logo" src="assets/logo.svg" alt="Logo IFBA" />
-<a href="#menu-lateral" class="btn-abrir"><i class="fa fa-bars"></i></a>
+<a href="#menu-lateral" class="btn-abrir" onclick="abrirMenu()"><i class="fa fa-bars"></i></a>
 <div class="barraPesquisa">
 <i class="fa fa-search"></i>
 <button type="submit" class="botao-pesquisa">buscar</button>
@@ -30,18 +31,50 @@ rel="stylesheet"
 </div>
 </header>
 <!-- MENU LATERAL (abre com o menu e fecha com "fechar", só com CSS) -->
-<nav class="menu-lateral" id="menu-lateral">
-<a href="#" id="btn-fechar"><i class="fa fa-times"></i> fechar</a>
-<ul>
-<li><a href="#"><i class="fa fa-home"></i>Início</a></li>
-<li><a href="#"><i class="fa fa-calendar-alt"></i>Agendamentos</a></li>
-<li><a href="#" class="ativo"><i class="fa fa-box"></i>Materiais Esportivos</a></li>
-<li><a href="#"><i class="fa fa-university"></i>Ambientes Esportivos</a></li>
-<li><a href="#"><i class="fa fa-users"></i>Usuários</a></li>
-<li><a href="#"><i class="fa fa-chart-bar"></i>Relatórios</a></li>
-<li><a href="#"><i class="fa fa-cog"></i>Configurações</a></li>
-</ul>
-</nav>
+      <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+           <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+          <li>
+            <a href="index.html"><i class="fa fa-home"></i>Início</a>
+          </li>
+          <li>
+            <a href="login.html"><i class="fas fa-user-check"></i>Login</a>
+          </li>
+          <li>
+            <a href="agendar-evento.html"><i class="fa fa-calendar-check"></i>Agendar eventos</a>
+          </li>
+          <li>
+            <a href="cadastro-material.html"><i class="fas fa-cubes"></i>Cadastro Materiais de Esportivos</a>
+          </li>
+          <li>
+            <a href="cadastro-ambiente.html"><i class="fa fa-university"></i>Cadastro Ambientes de Esportivos</a>
+          </li>
+          <li>
+            <a href="gerenciar-usuarios.html"><i class="fas fa-users"></i>Usuários</a>
+          </li>         
+          <li>
+            <a href="relatorio.html" ><i class="fas fa-chart-bar"></i>Emitir Relatório</a>
+          </li>
+          <li>
+            <a href="reserva-ambiente.html"><i class="far fa-calendar-check"></i>Reserva de Ambiente</a>
+          </li>
+           <li>
+            <a href="reserva-material.html" class="ativo"><i class="fas fa-archive"></i>Reservar de material</a>
+          </li>
+          
+          <li>
+            <a href="editar-material.html"><i class="fa fa-cube"></i>Editar Material</a>
+          </li>
+          <li>
+            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Editar Ambiente</a>
+          </li>
+         
+           <li>
+            <a href="disponibilidade.html"><i class="far fa-calendar-alt"></i>Consultar Disponiblidade</a>
+          </li>
+        </ul>
+      </nav>
 <!-- CONTEÚDO -->
 <main id="tela10">
 <div id="cabecalho-tela10">
@@ -170,5 +203,6 @@ fa-calendar-alt"></i>Reservar</a></td></tr>
     <img class="logo" src="assets/logoBranca.png" alt="Logo IFBA" />
 <p>Sistema institucional de controle esportivo.</p>
 </footer>
+    <script src="menu.js"></script>
 </body>
 </html>

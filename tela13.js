@@ -18,7 +18,7 @@ function mostrarUsuarios() {
     $('#linhas-usuarios').innerHTML = lista.map((u) => {
         const i = usuarios.indexOf(u);
         return `<tr>${campos.map((c) => `<td>${limpar(u[c])}</td>`).join('')}
-            <td style="white-space:nowrap"><button class="icone positiveButton" data-editar="${i}" title="Editar"><i class="fa fa-pencil"></i></button>
+            <td style="white-space:nowrap"><button class="icone positiveButton" data-editar="${i}" title="Editar"><i class="fas fa-edit"></i></button>
             <button class="icone negativeButton" data-excluir="${i}" title="Excluir"><i class="fa fa-trash"></i></button></td></tr>`;
     }).join('');
     $('#total-usuarios').textContent = `Mostrando ${lista.length} de ${usuarios.length} usuários`;

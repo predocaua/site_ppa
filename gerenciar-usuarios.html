@@ -38,55 +38,50 @@
     <!-- MAIN: o conteúdo principal da página -->
     <main>
       <!-- NAV: menu lateral (escondido até clicar no ☰) -->
-      <nav class="menu-lateral">
+            <nav class="menu-lateral">
         <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
         <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+           <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
           <li>
             <a href="index.html"><i class="fa fa-home"></i>Início</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-calendar-check"></i>Agendamentos</a>
+            <a href="login.html"><i class="fas fa-user-check"></i>Login</a>
           </li>
           <li>
-            <a href="reserva-material.html"><i class="fa fa-cube"></i>Materiais Esportivos</a>
+            <a href="agendar-evento.html"><i class="fa fa-calendar-check"></i>Agendar eventos</a>
           </li>
           <li>
-            <a href="reserva-ambiente.html"><i class="fa fa-university"></i>Ambientes Esportivos</a>
+            <a href="cadastro-material.html"><i class="fas fa-cubes"></i>Cadastro Materiais de Esportivos</a>
           </li>
           <li>
-            <a href="gerenciar-usuarios.html" class="ativo"><i class="fa fa-user"></i>Usuários</a>
+            <a href="cadastro-ambiente.html"><i class="fa fa-university"></i>Cadastro Ambientes de Esportivos</a>
           </li>
           <li>
-            <a href="relatorio.html"><i class="fas fa-chart-bar"></i>Relatórios</a>
+            <a href="gerenciar-usuarios.html" class="ativo"><i class="fas fa-users"></i>Usuários</a>
+          </li>         
+          <li>
+            <a href="relatorio.html" ><i class="fas fa-chart-bar"></i>Emitir Relatório</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-cog"></i>Configurações</a>
+            <a href="reserva-ambiente.html"><i class="far fa-calendar-check"></i>Reserva de Ambiente</a>
+          </li>
+           <li>
+            <a href="reserva-material.html"><i class="fas fa-archive"></i>Reservar de material</a>
+          </li>
+          
+          <li>
+            <a href="editar-material.html"><i class="fa fa-cube"></i>Editar Material</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-sign-out"></i>Sair</a>
+            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Editar Ambiente</a>
           </li>
-          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
-          <li>
-            <a href="relatorio.html"><i class=" far fa-file-alt"></i>Emitir Relatório</a>
-          </li>
-          <li>
-            <a href="gerenciar-usuario.html" class="ativo"><i class="fa fa-user"></i>Gerenciar Usuários</a>
-          </li>
-          <li>
-            <a href="reserva-ambiente.html"><i class=" far fa-calendar-check-o"></i>Reserva de Ambiente</a>
-          </li>
-          <li>
-            <a href="index.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
-          </li>
-          <li>
-            <a href="editar-material.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
-          </li>
-          <li>
-            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+         
+           <li>
+            <a href="disponibilidade.html"><i class="far fa-calendar-alt"></i>Consultar Disponiblidade</a>
           </li>
         </ul>
       </nav>
-
       <!-- ========== TELA 13: USUÁRIOS ========== -->
       <div id="tela13" class="tela"> <!-- id da tela (o CSS usa esse id) -->
         <div class="sub-telas"> <!-- manter a class -->
@@ -133,7 +128,7 @@
               <div id="acoes-usuarios">
 
                 <div id="caixa-editar" class="escondido"> <!-- "escondido" = invisível (o JavaScript mostra) -->
-                  <h2><i class="fa fa-pencil"></i> Editar Usuário <button type="button" class="cancelar fechar-caixa">&times;</button></h2>
+                  <h2><i class="fas fa-edit"></i> Editar Usuário <button type="button" class="cancelar fechar-caixa">&times;</button></h2>
                   <form action="#" id="form-usuario">
                     <label for="u-nome">Nome completo</label>
                     <input type="text" id="u-nome" required />

@@ -12,7 +12,7 @@
     height: 250px;
     object-fit: cover;
     border-radius: 7px;
-    background-color: #e5eeea;
+    background-color: #fefffe;
 }
 
 .flex-row {
@@ -52,7 +52,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: white;
+    background-color: #1c7d2d;
     padding: 12px 25px;
     border-bottom: 1px solid #e1e9e5;
 }
@@ -98,4 +98,7 @@ body {
     margin-top: 20px;
     min-height: 100px;
     padding: 15px;
+}
+.caixa-titulo{
+    margin-left: 10px;
 }

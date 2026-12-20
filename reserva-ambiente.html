@@ -35,44 +35,47 @@
     <!-- MAIN: o conteúdo principal da página -->
     <main>
       <!-- NAV: menu lateral (escondido até clicar no ☰) -->
-      <nav class="menu-lateral">
+            <nav class="menu-lateral">
         <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
         <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+           <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
           <li>
             <a href="index.html"><i class="fa fa-home"></i>Início</a>
           </li>
           <li>
-            <a href="reserva-ambiente.html" class="ativo"><i class="fa fa-calendar-check"></i>Reservar Ambiente Esportivo</a>
+            <a href="login.html"><i class="fas fa-user-check"></i>Login</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-cube"></i>Reservar Material Esportivo</a>
+            <a href="agendar-evento.html"><i class="fa fa-calendar-check"></i>Agendar eventos</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-search"></i>Consultar Disponibilidade</a>
+            <a href="cadastro-material.html"><i class="fas fa-cubes"></i>Cadastro Materiais de Esportivos</a>
           </li>
           <li>
-            <a href="em_construcao.html"><i class="fa fa-database"></i>Consultar o Estoque</a>
+            <a href="cadastro-ambiente.html"><i class="fa fa-university"></i>Cadastro Ambientes de Esportivos</a>
           </li>
           <li>
-            <a href="/login.html"><i class="fa fa-user"></i>Login</a>          </li>
-          <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
+            <a href="gerenciar-usuarios.html"><i class="fas fa-users"></i>Usuários</a>
+          </li>         
           <li>
-            <a href="/relatorio.html"><i class=" far fa-file-alt"></i>Tela 12 - Emitir Relatório</a>
+            <a href="relatorio.html" ><i class="fas fa-chart-bar"></i>Emitir Relatório</a>
           </li>
           <li>
-            <a href="gerenciar-usuario.html"><i class="fa fa-user"></i>Tela 13 - Gerenciar Usuários</a>
+            <a href="reserva-ambiente.html" class="ativo"><i class="far fa-calendar-check"></i>Reserva de Ambiente</a>
+          </li>
+           <li>
+            <a href="reserva-material.html"><i class="fas fa-archive"></i>Reservar de material</a>
+          </li>
+          
+          <li>
+            <a href="editar-material.html"><i class="fa fa-cube"></i>Editar Material</a>
           </li>
           <li>
-            <a href="reserva-ambiente.html" class="ativo"><i class="far fa-calendar-check"></i>Tela 14 - Reserva de Ambiente</a>
+            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Editar Ambiente</a>
           </li>
-          <li>
-            <a href="index.html"><i class="fa fa-home"></i>Tela 15 - Início</a>
-          </li>
-          <li>
-            <a href="editar-material.html"><i class="fa fa-cube"></i>Tela 16 - Editar Material</a>
-          </li>
-          <li>
-            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Tela 17 - Editar Ambiente</a>
+         
+           <li>
+            <a href="disponibilidade.html"><i class="far fa-calendar-alt"></i>Consultar Disponiblidade</a>
           </li>
         </ul>
       </nav>

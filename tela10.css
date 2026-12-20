@@ -6,8 +6,8 @@
 
 /* ===== CORES DA TELA (mude aqui e muda em tudo) ===== */
 body {
-  --bg: #1b7a43; /* verde principal (a biblioteca usa essa variável) */
-  --verde-escuro: #0f4d2a; /* títulos, rodapé e botão de confirmar */
+  --bg: #1c7d2d; /* verde principal (a biblioteca usa essa variável) */
+  --verde-escuro: #1c7d2d; /* títulos, rodapé e botão de confirmar */
   --verde-medio: #2e9e5b; /* destaques e foco dos campos */
   --verde-claro: #e3f3e8; /* fundos suaves (abas, cabeçalho da tabela) */
   --alerta: #b45309; /* texto do estoque baixo */

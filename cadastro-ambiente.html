@@ -11,6 +11,7 @@
       href="telas.css"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="sucesso.css">
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
       rel="stylesheet"
@@ -36,34 +37,50 @@
     </header>
 
     <main>
-      <nav class="menu-lateral">
-        <a href="#" id="btn-fechar" onclick="fecharMenu()"><i class="fa fa-sign-out-alt""></i> fechar menu</a>
-        <ul>
+                  <nav class="menu-lateral">
+        <a href="#" id="btn-fechar" onclick="fecharMenu()">fechar</a> <!-- fecha o menu -->
+        <ul> <!-- lista de links; a classe "ativo" marca a tela atual -->
+           <li class="titulo-menu">Todas as telas</li> <!-- título do grupo -->
           <li>
-            <a href="#"><i class="fa fa-search"></i>Inicio</a>
+            <a href="index.html"><i class="fa fa-home"></i>Início</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>coc</a>
+            <a href="login.html"><i class="fas fa-user-check"></i>Login</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>aaaaa</a>
+            <a href="agendar-evento.html"><i class="fa fa-calendar-check"></i>Agendar eventos</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>sssss</a>
+            <a href="cadastro-material.html"><i class="fas fa-cubes"></i>Cadastro Materiais de Esportivos</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>sssss</a>
+            <a href="cadastro-ambiente.html" class="ativo"><i class="fa fa-university"></i>Cadastro Ambientes de Esportivos</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i>vvvvvv</a>
+            <a href="gerenciar-usuarios.html"><i class="fas fa-users"></i>Usuários</a>
+          </li>         
+          <li>
+            <a href="relatorio.html" ><i class="fas fa-chart-bar"></i>Emitir Relatório</a>
           </li>
           <li>
-            <a href="#"><i class="fa fa-search"></i></a>
+            <a href="reserva-ambiente.html"><i class="far fa-calendar-check"></i>Reserva de Ambiente</a>
+          </li>
+           <li>
+            <a href="reserva-material.html"><i class="fas fa-archive"></i>Reservar de material</a>
+          </li>
+          
+          <li>
+            <a href="editar-material.html"><i class="fa fa-cube"></i>Editar Material</a>
+          </li>
+          <li>
+            <a href="editar-ambiente.html"><i class="fa fa-building"></i>Editar Ambiente</a>
+          </li>
+         
+           <li>
+            <a href="disponibilidade.html"><i class="far fa-calendar-alt"></i>Consultar Disponiblidade</a>
           </li>
         </ul>
-        <div class="image"></div>
       </nav>
-
      
 
 
@@ -82,7 +99,7 @@
           </p>
         </div>
       </div>
-    <form action="#" class="caixa-form" method="post">
+    <form action="#" class="caixa-form" id="form-cadastro" method="post">
       <div class="coluna">
       <div class="campo">
       <label for="codigo">Código do local</label>
@@ -133,8 +150,8 @@
     </div>
     </div>
     <div class="formulario-btn"> 
-      <button type="submit" class="cadastrar positiveButton"> <i class="fa fa-floppy-o"></i> Cadastrar </button>
-      <button type="reset" class="limpar negativeButton"> <i class="fa fa-trash"></i> Limpar </button>
+      <button type="submit" class="cadastrar positiveButton"> <i class="fas fa-save"></i> Cadastrar </button>
+      <button type="reset" class="limpar negativeButton" id=""> <i class="fa fa-trash"></i> Limpar </button>
     </div>
 </form>
     </div>
@@ -144,5 +161,7 @@
       <p>Sistema institucional de controle esportivo.</p>
     </footer>
     <script src="menu.js"></script>
+  
+
   </body>
 </html>
